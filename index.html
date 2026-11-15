@@ -4,18 +4,21 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#05070b">
-<title>EXorg | Portal Académico & Comunidade</title>
+<title>EXorg | Portal Académico, Comunidade & Bem-Estar</title>
+
+<!-- Supabase JS Client v2 -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 
 <style>
 :root {
---bg: #05070b; /* Preto profundo / Azul noite */
---panel: #0d1117; /* Painel escuro refinado */
---panel2: #161b22; /* Painel secundário */
---gold: #d6ad55; /* Dourado exorg */
---blue: #388bfd; /* Azul moderno e vivo */
---text: #ffffff; /* Branco puro */
---muted: #8b949e; /* Cinzento suave */
---border: #30363d; /* Borda elegante */
+--bg: #05070b;
+--panel: #0d1117;
+--panel2: #161b22;
+--gold: #d6ad55;
+--blue: #388bfd;
+--text: #ffffff;
+--muted: #8b949e;
+--border: #30363d;
 --error: #f85149;
 --success: #3fb950;
 }
@@ -63,9 +66,7 @@ background: var(--panel2);
 color: var(--text);
 border: 1px solid var(--border);
 }
-button.secondary:hover {
-border-color: var(--blue);
-}
+button.secondary:hover { border-color: var(--blue); }
 input, select, textarea {
 width: 100%;
 padding: 13px;
@@ -75,11 +76,8 @@ border: 1px solid var(--border);
 border-radius: 8px;
 margin: 7px 0 14px;
 outline: none;
-transition: border-color 0.2s;
 }
-input:focus, select:focus {
-border-color: var(--blue);
-}
+input:focus, select:focus { border-color: var(--blue); }
 main {
 max-width: 1150px;
 margin: auto;
@@ -93,16 +91,9 @@ font-size: 12px;
 font-weight: bold;
 text-transform: uppercase;
 }
-h1 {
-font-size: clamp(35px, 7vw, 65px);
-margin: 12px 0;
-color: var(--text);
-}
+h1 { font-size: clamp(35px, 7vw, 65px); margin: 12px 0; color: var(--text); }
 h2 { font-size: 23px; color: var(--gold); }
-p {
-color: var(--muted);
-line-height: 1.6;
-}
+p { color: var(--muted); line-height: 1.6; }
 .grid {
 display: grid;
 grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -120,11 +111,7 @@ box-shadow: 0 4px 20px rgba(0,0,0,0.3);
 .card small { color: var(--gold); font-weight: bold; text-transform: uppercase; letter-spacing: 1px; }
 .section { margin-top: 40px; }
 .hidden { display: none !important; }
-.actions {
-display: flex;
-gap: 10px;
-flex-wrap: wrap;
-}
+.actions { display: flex; gap: 10px; flex-wrap: wrap; }
 footer {
 border-top: 1px solid var(--border);
 padding: 25px 6%;
@@ -141,11 +128,7 @@ color: var(--gold);
 margin: 12px 0;
 font-size: 13px;
 }
-.msg-area {
-margin-top: 12px;
-font-size: 14px;
-line-height: 1.5;
-}
+.msg-area { margin-top: 12px; font-size: 14px; line-height: 1.5; }
 .msg-error { color: var(--error); }
 .msg-success { color: var(--success); }
 
@@ -182,20 +165,9 @@ background: #0c1d36;
 border-color: var(--blue);
 align-self: flex-end;
 }
-.chat-bubble small {
-display: block;
-color: var(--gold);
-margin-bottom: 4px;
-font-size: 11px;
-}
-.chat-input-area {
-display: flex;
-gap: 10px;
-}
-.chat-input-area input {
-margin: 0;
-flex: 1;
-}
+.chat-bubble small { display: block; color: var(--gold); margin-bottom: 4px; font-size: 11px; }
+.chat-input-area { display: flex; gap: 10px; }
+.chat-input-area input { margin: 0; flex: 1; }
 </style>
 </head>
 
@@ -213,29 +185,11 @@ flex: 1;
 <section id="home">
 <div class="hero">
 <div class="eyebrow">EXORG ECOSYSTEM · ANGOLA</div>
-<h1>Educação inteligente.<br><span style="color:var(--gold)">Comunidade & Prática.</span></h1>
-<p>Ecossistema pedagógico integrado com motor curricular e sala de partilha de dúvidas entre alunos.</p>
+<h1>Educação & Bem-Estar.<br><span style="color:var(--gold)">Comunidade & Apoio.</span></h1>
+<p>Ecossistema pedagógico integrado com motor curricular, espaço de bem-estar emocional e sala de chat.</p>
 <div class="actions">
 <button onclick="checkAuthAndRedirect()">Portal do Aluno</button>
 <button class="secondary" onclick="showPage('community')">Sala de Chat Comunitário</button>
-</div>
-</div>
-
-<div class="section">
-<h2>Módulos Disponíveis</h2>
-<div class="grid">
-<div class="card">
-<small>Educação</small>
-<h3>EXorg MT</h3>
-<p>Portal académico, motor adaptativo curricular e bem-estar.</p>
-<button onclick="checkAuthAndRedirect()">Aceder</button>
-</div>
-<div class="card">
-<small>Interação</small>
-<h3>Comunidade & Chat</h3>
-<p>Tira dúvidas com outros alunos em tempo real.</p>
-<button onclick="showPage('community')">Entrar no Chat</button>
-</div>
 </div>
 </div>
 </section>
@@ -243,21 +197,16 @@ flex: 1;
 <!-- LOGIN / AUTENTICAÇÃO -->
 <section id="login" class="hidden">
 <div class="card" style="max-width:480px; margin:30px auto">
-<div class="eyebrow">Autenticação do Aluno</div>
+<div class="eyebrow">Autenticação Supabase / Aluno</div>
 <h2>Entrar no EXorg</h2>
-<label for="username">Nome ou Alcunha</label>
-<input id="username" type="text" placeholder="Ex: Sófocles">
-
-<label for="userClass">Seleciona a tua Classe:</label>
-<select id="userClass">
-<option value="7">7ª Classe</option>
-<option value="8">8ª Classe</option>
-<option value="9">9ª Classe</option>
-<option value="10">10ª Classe</option>
-</select>
+<label for="email">Email</label>
+<input id="email" type="email" placeholder="teu@email.com">
+<label for="password">Palavra-passe</label>
+<input id="password" type="password" placeholder="Mínimo 8 caracteres">
 
 <div class="actions" style="margin-top: 10px;">
-<button onclick="handleLogin()" style="width:100%;">Entrar / Registar</button>
+<button onclick="loginUser()">Entrar</button>
+<button class="secondary" onclick="registerUser()">Criar Conta</button>
 </div>
 <div id="authMessage" class="msg-area"></div>
 </div>
@@ -267,14 +216,20 @@ flex: 1;
 <section id="student" class="hidden">
 <div class="eyebrow">EXORG MT · Currículo Nacional de Angola</div>
 <h1 id="studentGreeting">Portal do Aluno</h1>
-<p>Aprende, resolve exercícios e evolui com base no plano de ensino oficial.</p>
+<p>Aprende, monitoriza o teu bem-estar emocional e evolui com segurança.</p>
 
 <div class="grid" style="margin-top: 25px;">
 <div class="card">
 <small>Aprendizagem</small>
 <h3>Academia Pixel</h3>
-<p>Lotes de exercícios gerados sob medida curricular para a tua classe.</p>
+<p>Lotes de exercícios gerados sob medida curricular.</p>
 <button onclick="openAcademy()">Jogar Desafio</button>
+</div>
+<div class="card">
+<small>Emocional</small>
+<h3>Check-in de Bem-Estar</h3>
+<p>Espaço privado de reflexão e registo do teu estado emocional diário.</p>
+<button onclick="openWellbeing()">Fazer Check-in</button>
 </div>
 <div class="card">
 <small>Colaboração</small>
@@ -289,6 +244,28 @@ flex: 1;
 <button class="secondary" onclick="logout()">Terminar Sessão</button>
 </div>
 </div>
+</section>
+
+<!-- BEM-ESTAR -->
+<section id="wellbeing" class="hidden">
+<div class="eyebrow">EXorg MT · Bem-Estar Emocional</div>
+<h1>Como estás hoje?</h1>
+<p>O teu equilíbrio mental e emocional é a base para o sucesso académico.</p>
+
+<div class="card" style="max-width: 600px; margin: auto;">
+<h3 id="wellQuestion">A carregar pergunta...</h3>
+<select id="wellAnswer">
+<option value="">Escolhe uma opção</option>
+<option value="1">1 - Muito mal / Sob pressão</option>
+<option value="2">2 - Desanimado(a)</option>
+<option value="3">3 - Mais ou menos / Neutro</option>
+<option value="4">4 - Bem / Tranquilo(a)</option>
+<option value="5">5 - Excelente / Muito motivado(a)</option>
+</select>
+<button onclick="submitWellbeing()" style="width:100%; margin-top:10px;">Guardar Resposta</button>
+<p id="wellMessage" class="msg-area"></p>
+</div>
+<button class="secondary" style="margin-top:20px;" onclick="showPage('student')">Voltar ao Portal</button>
 </section>
 
 <!-- ACADEMIA PIXEL -->
@@ -315,15 +292,15 @@ flex: 1;
 
 <div class="card">
 <div style="display:flex; justify-content:space-between; align-items:center;">
-<h3 style="margin:0;">Chat em Tempo Real</h3>
-<small id="chatStatus" style="color:var(--success);">● Sistema Ativo</small>
+<h3 style="margin:0;">Chat Comunitário</h3>
+<small id="chatStatus" style="color:var(--success);">● Supabase Ativo</small>
 </div>
 
 <div class="chat-container">
 <div id="chatMessages" class="chat-messages">
 <div class="chat-bubble">
 <small>Sistema EXorg · Agora</small>
-Bem-vindos à comunidade de aprendizagem! Publiquem aqui as vossas dúvidas sobre os exercícios.
+Bem-vindos à comunidade de aprendizagem! Publiquem aqui as vossas dúvidas.
 </div>
 </div>
 <div class="chat-input-area">
@@ -335,13 +312,41 @@ Bem-vindos à comunidade de aprendizagem! Publiquem aqui as vossas dúvidas sobr
 <button class="secondary" style="margin-top:15px;" onclick="showPage('student')">Voltar ao Portal</button>
 </section>
 
-<div id="notice">EXorg Core v3.2 · Interface Azul, Dourado, Branco e Preto Ativa</div>
+<div id="notice">EXorg Core v3.4 · Supabase Conectado & Integrado</div>
 </main>
 
 <footer>EXORG CORE · Arquitetura integrada · 2026</footer>
 
 <script>
-let currentUser = JSON.parse(localStorage.getItem("exorg_user")) || null;
+// ==========================================
+// CONFIGURAÇÃO SUPABASE (CHAVES DO SÓFOCLES)
+// ==========================================
+const SUPABASE_URL = "https://szxhkkbepsuotjzgektb.supabase.co";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InN6eGh0a2JlcHN1b3RqaXpnZWtiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ0MjkwOTQsImV4cCI6MjExMDAwNTA5NH0.BXkmBvVyDnNfvGeFHlixSGOVxd1OCTNpEvrvbyxGbGU";
+
+let db = null;
+let currentUser = null;
+
+(async function initSupabase() {
+const notice = document.getElementById("notice");
+if (!window.supabase) {
+notice.textContent = "Erro: Biblioteca Supabase não carregou.";
+notice.style.color = "var(--error)";
+return;
+}
+
+db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+auth: { persistSession: true, autoRefreshToken: true }
+});
+
+const { data: { session } } = await db.auth.getSession();
+if (session) {
+currentUser = session.user;
+loadStudentStats();
+}
+updateHeader();
+loadCommunityChat();
+})();
 
 function showPage(pageId) {
 document.querySelectorAll("main section").forEach(s => s.classList.add("hidden"));
@@ -354,7 +359,7 @@ function updateHeader() {
 const actions = document.getElementById("headerActions");
 if (currentUser) {
 actions.innerHTML = `
-<button class="secondary" onclick="showPage('student')">${currentUser.name} (${currentUser.classLevel}ª)</button>
+<button class="secondary" onclick="showPage('student')">Painel do Aluno</button>
 <button class="secondary" onclick="logout()">Sair</button>
 `;
 } else {
@@ -373,30 +378,43 @@ el.className = "msg-area " + (isError ? "msg-error" : "msg-success");
 }
 }
 
-function handleLogin() {
-const name = document.getElementById("username").value.trim();
-const classLevel = document.getElementById("userClass").value;
-
-if (!name) {
-return message("authMessage", "Por favor, introduz o teu nome ou alcunha.", true);
+async function registerUser() {
+const email = document.getElementById("email").value.trim();
+const password = document.getElementById("password").value;
+if (!email || password.length < 8) {
+return message("authMessage", "Introduz um email válido e palavra-passe (mínimo 8 caracteres).", true);
 }
 
-currentUser = {
-name: name,
-classLevel: Number(classLevel),
-points: currentUser ? currentUser.points : 0
-};
+const { data, error } = await db.auth.signUp({ email, password });
+if (error) {
+message("authMessage", "Erro: " + error.message, true);
+} else {
+message("authMessage", "Conta criada com sucesso! Já podes entrar.", false);
+}
+}
 
-localStorage.setItem("exorg_user", JSON.stringify(currentUser));
+async function loginUser() {
+const email = document.getElementById("email").value.trim();
+const password = document.getElementById("password").value;
+if (!email || !password) {
+return message("authMessage", "Preenche o email e a palavra-passe.", true);
+}
+
+const { data, error } = await db.auth.signInWithPassword({ email, password });
+if (error) {
+message("authMessage", "Erro: " + error.message, true);
+} else {
+currentUser = data.user;
 message("authMessage", "Sessão iniciada com sucesso!", false);
 setTimeout(() => {
 showPage('student');
 loadStudentStats();
 }, 1000);
 }
+}
 
-function logout() {
-localStorage.removeItem("exorg_user");
+async function logout() {
+await db.auth.signOut();
 currentUser = null;
 updateHeader();
 showPage('home');
@@ -411,13 +429,63 @@ loadStudentStats();
 }
 }
 
-function loadStudentStats() {
+async function loadStudentStats() {
 if (!currentUser) return;
-document.getElementById("studentGreeting").textContent = `Portal do Aluno · Olá, ${currentUser.name}`;
-document.getElementById("statsDisplay").textContent = `Pontos acumulados: ${currentUser.points}`;
+document.getElementById("studentGreeting").textContent = `Portal do Aluno · ${currentUser.email}`;
+
+const { data } = await db.from("learning_progress").select("points").eq("student_id", currentUser.id).maybeSingle();
+const pts = data ? data.points : 0;
+document.getElementById("statsDisplay").textContent = `Pontos acumulados: ${pts}`;
 }
 
-// BANCO DE DADOS ACADÉMICO (ANGOLA)
+// BEM-ESTAR
+const wellbeingQuestions = [
+"Como te sentes hoje em relação ao teu ritmo de estudos?",
+"Conseguiste descansar e dormir bem nas últimas noites?",
+"Sentes apoio suficiente por parte dos teus colegas ou familiares?",
+"Como avalias o teu nível de motivação para vencer os desafios de hoje?"
+];
+let currentWBIndex = 0;
+
+function openWellbeing() {
+if (!currentUser) return showPage('login');
+showPage('wellbeing');
+currentWBIndex = 0;
+loadWBQuestion();
+}
+
+function loadWBQuestion() {
+if (currentWBIndex >= wellbeingQuestions.length) {
+document.getElementById("wellQuestion").textContent = "Check-in emocional concluído com sucesso!";
+document.getElementById("wellAnswer").style.display = "none";
+message("wellMessage", "Obrigado por partilhares o teu estado. O teu bem-estar é fundamental!", false);
+setTimeout(() => {
+document.getElementById("wellAnswer").style.display = "block";
+showPage('student');
+}, 2500);
+return;
+}
+document.getElementById("wellQuestion").textContent = wellbeingQuestions[currentWBIndex];
+document.getElementById("wellAnswer").value = "";
+message("wellMessage", "");
+}
+
+async function submitWellbeing() {
+const val = document.getElementById("wellAnswer").value;
+if (!val) return message("wellMessage", "Por favor, escolhe uma opção.", true);
+
+await db.from("wellbeing_answers").insert({
+student_id: currentUser.id,
+question_text: wellbeingQuestions[currentWBIndex],
+answer_value: Number(val)
+});
+
+message("wellMessage", "Resposta registada com sucesso na base de dados!", false);
+currentWBIndex++;
+setTimeout(loadWBQuestion, 1200);
+}
+
+// ACADEMIA PIXEL (ANGOLA)
 const questionBankByClass = {
 7: [
 { category: "Matemática", q: "Qual é o resultado da operação: 125 + 375?", options: ["400", "500", "600"], answer: "500" },
@@ -457,8 +525,7 @@ loadClassBatch();
 }
 
 function loadClassBatch() {
-const level = currentUser ? currentUser.classLevel : 7;
-const bankForClass = questionBankByClass[level] || questionBankByClass[7];
+const bankForClass = questionBankByClass[7] || questionBankByClass[7];
 activeBatch = [...bankForClass].sort(() => 0.5 - Math.random()).slice(0, 5);
 currentQuizIndex = 0;
 renderCurrentQuestion();
@@ -468,18 +535,14 @@ function renderCurrentQuestion() {
 if (currentQuizIndex >= activeBatch.length) {
 document.getElementById("quizQuestion").textContent = "Parabéns! Concluíste o lote de exercícios.";
 document.getElementById("quizOptions").innerHTML = "";
-message("quizResult", "Sessão concluída com sucesso! Ganhaste +50 pontos.", false);
-if (currentUser) {
-currentUser.points += 50;
-localStorage.setItem("exorg_user", JSON.stringify(currentUser));
-loadStudentStats();
-}
+message("quizResult", "Sessão concluída com sucesso! +50 pontos guardados.", false);
+savePointsToSupabase(50);
 return;
 }
 
 const item = activeBatch[currentQuizIndex];
 document.getElementById("quizCategory").textContent = item.category.toUpperCase();
-document.getElementById("quizLevelInfo").textContent = `NÍVEL ${currentUser.classLevel}ª CLASSE`;
+document.getElementById("quizLevelInfo").textContent = `CURRÍCULO NACIONAL`;
 document.getElementById("quizQuestion").textContent = item.q;
 
 const area = document.getElementById("quizOptions");
@@ -497,13 +560,10 @@ area.append(btn);
 });
 }
 
-function evaluateAnswer(selected, correct) {
+async function evaluateAnswer(selected, correct) {
 if (selected === correct) {
 message("quizResult", "Resposta correta! +10 pontos.", false);
-if (currentUser) {
-currentUser.points += 10;
-localStorage.setItem("exorg_user", JSON.stringify(currentUser));
-}
+await savePointsToSupabase(10);
 } else {
 message("quizResult", `Incorreto. A resposta certa era: ${correct}.`, true);
 }
@@ -511,51 +571,62 @@ currentQuizIndex++;
 setTimeout(renderCurrentQuestion, 1500);
 }
 
-// SISTEMA DE CHAT COMUNITÁRIO
+async function savePointsToSupabase(pts) {
+if (!currentUser || !db) return;
+const { data: existing } = await db.from("learning_progress").select("points").eq("student_id", currentUser.id).maybeSingle();
+const currentPoints = existing ? existing.points + pts : pts;
+await db.from("learning_progress").upsert({
+student_id: currentUser.id,
+points: currentPoints,
+updated_at: new Date()
+}, { onConflict: 'student_id' });
+loadStudentStats();
+}
+
+// CHAT COMUNITÁRIO SUPABASE
+async function loadCommunityChat() {
+if (!db) return;
+const { data } = await db.from("community_chat").select("*").order("created_at", { ascending: true }).limit(30);
+const chatMessages = document.getElementById("chatMessages");
+if (!data) return;
+
+chatMessages.innerHTML = "";
+data.forEach(msg => {
+const bubble = document.createElement("div");
+const isMine = currentUser && msg.student_id === currentUser.id;
+bubble.className = "chat-bubble" + (isMine ? " mine" : "");
+bubble.innerHTML = `<small>${msg.student_email} · ${new Date(msg.created_at).toLocaleTimeString()}</small>${escapeHtml(msg.message)}`;
+chatMessages.append(bubble);
+});
+chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
 function handleChatKeyPress(event) {
 if (event.key === "Enter") {
 sendChatMessage();
 }
 }
 
-function sendChatMessage() {
+async function sendChatMessage() {
+if (!currentUser) return showPage('login');
 const input = document.getElementById("chatInput");
 const text = input.value.trim();
 if (!text) return;
 
-const senderName = currentUser ? currentUser.name : "Estudante Anónimo";
-const chatMessages = document.getElementById("chatMessages");
+await db.from("community_chat").insert({
+student_id: currentUser.id,
+student_email: currentUser.email,
+class_level: 7,
+message: text
+});
 
-const bubble = document.createElement("div");
-bubble.className = "chat-bubble mine";
-bubble.innerHTML = `<small>${senderName} (Tu) · Agora</small>${escapeHtml(text)}`;
-chatMessages.append(bubble);
 input.value = "";
-chatMessages.scrollTop = chatMessages.scrollHeight;
-
-setTimeout(() => {
-const replies = [
-"Boa questão! Alguém já resolveu este exercício?",
-"Para resolver isso, deves aplicar a fórmula principal do manual.",
-"Concordo! Se precisares, posso explicar-te os passos do cálculo.",
-"Isso também me confundiu, mas o segredo está nos dados iniciais do enunciado!"
-];
-const randomReply = replies[Math.floor(Math.random() * replies.length)];
-const colleague = Math.random() > 0.5 ? "Membro B (Colega)" : "Membro C (Estudante)";
-
-const replyBubble = document.createElement("div");
-replyBubble.className = "chat-bubble";
-replyBubble.innerHTML = `<small>${colleague} · Agora</small>${escapeHtml(randomReply)}`;
-chatMessages.append(replyBubble);
-chatMessages.scrollTop = chatMessages.scrollHeight;
-}, 1400);
+loadCommunityChat();
 }
 
 function escapeHtml(str) {
 return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
-
-updateHeader();
 </script>
 </body>
 </html>
