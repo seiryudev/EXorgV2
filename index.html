@@ -183,7 +183,7 @@ align-self: flex-end;
 <div class="hero">
 <div class="eyebrow">EXORG ECOSYSTEM · ANGOLA</div>
 <h1>Educação & Bem-Estar.<br><span style="color:var(--gold)">Comunidade & Apoio.</span></h1>
-<p>Ecossistema pedagógico integrado com motor curricular, espaço de bem-estar emocional e sala de chat.</p>
+<p>Ecossistema pedagógico integrado com motor curricular, espaço de bem-estar emocional e sala de chat inteligente.</p>
 <div class="actions">
 <button onclick="checkAuthAndRedirect()">Portal do Aluno</button>
 <button class="secondary" onclick="showPage('community')">Sala de Chat Comunitário</button>
@@ -236,7 +236,7 @@ align-self: flex-end;
 <div class="card">
 <small>Colaboração</small>
 <h3>Chat de Dúvidas</h3>
-<p>Publica questões e interage com os outros membros.</p>
+<p>Publica questões, testa contas na calculadora e interage com os colegas.</p>
 <button onclick="showPage('community')">Abrir Chat</button>
 </div>
 <div class="card">
@@ -286,27 +286,27 @@ align-self: flex-end;
 <button class="secondary" style="margin-top:15px;" onclick="showPage('student')">Voltar ao Portal</button>
 </section>
 
-<!-- SALA DE CHAT -->
+<!-- SALA DE CHAT INTELIGENTE -->
 <section id="community" class="hidden">
-<div class="eyebrow">EXORG Social · Sala de Dúvidas</div>
+<div class="eyebrow">EXORG Social · Sala de Dúvidas & Calculadora</div>
 <h1>Comunidade de Alunos</h1>
-<p>Publica as tuas dúvidas, partilha resoluções e conversa com os membros da rede.</p>
+<p>Publica dúvidas, testa cálculos rápidos (ex: 10+10) e conversa com os membros da rede.</p>
 
 <div class="card">
 <div style="display:flex; justify-content:space-between; align-items:center;">
 <h3 style="margin:0;">Chat Comunitário</h3>
-<small id="chatStatus" style="color:var(--success);">● 100% Autónomo (0 Kz)</small>
+<small id="chatStatus" style="color:var(--success);">● 100% Autónomo & Inteligente (0 Kz)</small>
 </div>
 
 <div class="chat-container">
 <div id="chatMessages" class="chat-messages">
 <div class="chat-bubble">
 <small>Sistema EXorg · Agora</small>
-Bem-vindos à comunidade de aprendizagem! Publiquem aqui as vossas dúvidas e colaborem entre si.
+Bem-vindos! Podes perguntar dúvidas ou escrever contas matemáticas (ex: 10+10) diretamente no chat.
 </div>
 </div>
 <div class="chat-input-area">
-<input id="chatInput" type="text" placeholder="Escreve a tua dúvida ou mensagem..." onkeypress="handleChatKeyPress(event)">
+<input id="chatInput" type="text" placeholder="Escreve uma dúvida ou conta (ex: 10+10)..." onkeypress="handleChatKeyPress(event)">
 <button onclick="sendChatMessage()">Enviar</button>
 </div>
 </div>
@@ -314,7 +314,7 @@ Bem-vindos à comunidade de aprendizagem! Publiquem aqui as vossas dúvidas e co
 <button class="secondary" style="margin-top:15px;" onclick="showPage('student')">Voltar ao Portal</button>
 </section>
 
-<div id="notice">EXorg Core v3.7 · Limpeza Completa de Cache Efetuada</div>
+<div id="notice">EXorg Core v3.9 · Calculadora de Chat Ativa & Integrada</div>
 </main>
 
 <footer>EXORG CORE · Arquitetura integrada · 2026</footer>
@@ -545,11 +545,11 @@ currentQuizIndex++;
 setTimeout(renderCurrentQuestion, 1500);
 }
 
-// CHAT LOCAL
+// CHAT COMUNITÁRIO INTELIGENTE & CALCULADORA
 function loadLocalChatMessages() {
 const chatMessages = document.getElementById("chatMessages");
 let messages = JSON.parse(localStorage.getItem("exorg_chat")) || [
-{ sender: "Sistema EXorg", text: "Bem-vindos à comunidade de aprendizagem! Publiquem aqui as vossas dúvidas.", time: "Agora" }
+{ sender: "Sistema EXorg", text: "Bem-vindos! Podes perguntar dúvidas ou escrever contas matemáticas (ex: 10+10) diretamente no chat.", time: "Agora" }
 ];
 
 chatMessages.innerHTML = "";
@@ -563,6 +563,71 @@ chatMessages.append(bubble);
 chatMessages.scrollTop = chatMessages.scrollHeight;
 }
 
+function evaluateMathSafely(text) {
+const cleanMath = text.replace(/×/g, '*').replace(/÷/g, '/').replace(/,/g, '.');
+const mathMatch = cleanMath.match(/(\d+(?:\.\d+)?\s*[\+\-\*\/]\s*\d+(?:\.\d+)?(?:\s*[\+\-\*\/]\s*\d+(?:\.\d+)?)*)/);
+
+if (mathMatch) {
+try {
+const expr = mathMatch[0];
+if (/^[0-9+\-*/().\s]+$/.test(expr)) {
+const result = Function('"use strict";return (' + expr + ')')();
+if (isFinite(result)) {
+return { expr: expr.trim(), result: Number.isInteger(result) ? result : result.toFixed(2) };
+}
+}
+} catch (e) {
+return null;
+}
+}
+return null;
+}
+
+function generateHumanReply(userText, userName) {
+const lower = userText.toLowerCase();
+
+const mathSolved = evaluateMathSafely(userText);
+if (mathSolved) {
+return {
+sender: "Tutor EXorg (Cálculo Rápido)",
+text: `Boa, ${userName}! Fazendo as contas aqui: **${mathSolved.expr} = ${mathSolved.result}**. Se precisares de ajuda com o passo a passo dessa matéria, avisa!`
+};
+}
+
+if (lower.includes("olá") || lower.includes("oi") || lower.includes("boas") || lower.includes("bom dia") || lower.includes("boa tarde")) {
+return {
+sender: "Membro B (Colega)",
+text: `Boas, ${userName}! Tudo bem por aí? Em que disciplina estás a estudar hoje?`
+};
+}
+
+if (lower.includes("angola") || lower.includes("luanda") || lower.includes("independência") || lower.includes("kwanza")) {
+return {
+sender: "Membro C (História & Geo)",
+text: `Essa matéria de Angola cai muito nas provas! Lembra-te de rever bem as datas e os conceitos no módulo da Academia Pixel.`
+};
+}
+
+if (lower.includes("difícil") || lower.includes("não entendi") || lower.includes("ajuda") || lower.includes("duvida") || lower.includes("dúvida")) {
+return {
+sender: "Membro B (Colega)",
+text: `Não desanimes, ${userName}! Parte o problema em partes mais pequenas. Qual é exatamente a parte onde estás bloqueado?`
+};
+}
+
+const naturalReplies = [
+`Interessante esse ponto, ${userName}. Na última aula o professor falou exatamente sobre isso!`,
+`Concordo contigo! Alguém da ${currentUser ? currentUser.classLevel + 'ª' : 'turma'} tem os apontamentos disso para partilhar?`,
+`Boa reflexão! Quando terminares essa parte, experimenta fazer o desafio na Academia Pixel para testar os teus pontos.`,
+`Isso faz todo o sentido. Se aplicares a regra com calma, chegas lá rápido!`
+];
+
+return {
+sender: Math.random() > 0.5 ? "Membro B (Colega)" : "Membro C (Estudante)",
+text: naturalReplies[Math.floor(Math.random() * naturalReplies.length)]
+};
+}
+
 function handleChatKeyPress(event) {
 if (event.key === "Enter") {
 sendChatMessage();
@@ -574,7 +639,7 @@ const input = document.getElementById("chatInput");
 const text = input.value.trim();
 if (!text) return;
 
-const senderName = currentUser ? currentUser.name : "Estudante Anónimo";
+const senderName = currentUser ? currentUser.name : "Estudante";
 const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
 let messages = JSON.parse(localStorage.getItem("exorg_chat")) || [];
@@ -585,20 +650,16 @@ input.value = "";
 loadLocalChatMessages();
 
 setTimeout(() => {
-const replies = [
-"Boa questão! Alguém já resolveu este exercício?",
-"Para resolver isso, deves aplicar a regra básica do manual.",
-"Concordo com a dúvida. Se precisares, posso ajudar-te!",
-"Isso também me confundiu, mas o segredo está nos dados do enunciado!"
-];
-const randomReply = replies[Math.floor(Math.random() * replies.length)];
-const colleague = Math.random() > 0.5 ? "Membro B (Colega)" : "Membro C (Estudante)";
-
+const reply = generateHumanReply(text, senderName);
 let currentMsgs = JSON.parse(localStorage.getItem("exorg_chat")) || [];
-currentMsgs.push({ sender: colleague, text: randomReply, time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) });
+currentMsgs.push({
+sender: reply.sender,
+text: reply.text,
+time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+});
 localStorage.setItem("exorg_chat", JSON.stringify(currentMsgs));
 loadLocalChatMessages();
-}, 1500);
+}, 1000);
 }
 
 function escapeHtml(str) {
