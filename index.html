@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080808">
-<title>EXorg | Command Center</title>
+<title>EXorg | Command Center (Angola)</title>
 
 <!-- Supabase JS Client v2 -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
@@ -165,9 +165,9 @@ line-height: 1.5;
 <!-- HOME -->
 <section id="home">
 <div class="hero">
-<div class="eyebrow">EXORG ECOSYSTEM</div>
-<h1>Um sistema.<br><span style="color:var(--gold)">Várias possibilidades.</span></h1>
-<p>Centro de controlo e integração inteligente das plataformas EXorg.</p>
+<div class="eyebrow">EXORG ECOSYSTEM · ANGOLA</div>
+<h1>Educação inteligente.<br><span style="color:var(--gold)">Plano Curricular Oficial.</span></h1>
+<p>Centro de controlo adaptativo sincronizado com os programas de ensino da 7ª à 10ª classe.</p>
 <div class="actions">
 <button onclick="checkAuthAndRedirect('student')">Portal do aluno</button>
 <button class="secondary" onclick="showPage('login')">Acesso / Autenticação</button>
@@ -175,18 +175,18 @@ line-height: 1.5;
 </div>
 
 <div class="section">
-<h2>Plataformas integradas</h2>
+<h2>Módulos do Sistema</h2>
 <div class="grid">
 <div class="card">
 <small>EDUCAÇÃO</small>
 <h3>EXorg MT</h3>
-<p>Portal académico, motor adaptativo e bem-estar.</p>
+<p>Portal académico, motor adaptativo curricular e bem-estar.</p>
 <button onclick="checkAuthAndRedirect('student')">Aceder</button>
 </div>
 <div class="card">
 <small>GESTÃO</small>
 <h3>Áurea Manager</h3>
-<p>Gestão financeira, operações e negócios.</p>
+<p>Gestão financeira, operações e negócios em Angola.</p>
 <button onclick="showPage('aurea')">Abrir módulo</button>
 </div>
 <div class="card">
@@ -218,18 +218,18 @@ line-height: 1.5;
 
 <!-- PORTAL DO ALUNO -->
 <section id="student" class="hidden">
-<div class="eyebrow">EXORG MT · MOTOR ADAPTATIVO POR CLASSE</div>
+<div class="eyebrow">EXORG MT · CURRÍCULO NACIONAL DE ANGOLA</div>
 <h1>Portal do aluno</h1>
-<p>Aprende e evolui com os exercícios dedicados à tua classe.</p>
+<p>Aprende e evolui com os exercícios sincronizados ao plano de ensino oficial.</p>
 
 <!-- Seletor de Classe do Aluno -->
 <div class="card" style="margin-bottom: 20px; background: var(--panel2);">
-<label for="selectClassLevel"><strong>Seleciona a tua Classe:</strong></label>
+<label for="selectClassLevel"><strong>Seleciona o teu Nível / Classe:</strong></label>
 <select id="selectClassLevel" onchange="updateStudentLevel(this.value)">
-<option value="7">7ª Classe (100 Exercícios)</option>
-<option value="8">8ª Classe (100 Exercícios)</option>
-<option value="9">9ª Classe (100 Exercícios)</option>
-<option value="10">10ª Classe (50 Exercícios)</option>
+<option value="7">7ª Classe (Ensino Secundário I Ciclo)</option>
+<option value="8">8ª Classe (Ensino Secundário I Ciclo)</option>
+<option value="9">9ª Classe (Ensino Secundário I Ciclo)</option>
+<option value="10">10ª Classe (Ensino Secundário II Ciclo)</option>
 </select>
 </div>
 
@@ -246,7 +246,7 @@ line-height: 1.5;
 <div class="card">
 <small>APRENDIZAGEM</small>
 <h3>Academia Pixel</h3>
-<p>Recebe lotes de 10 exercícios rigorosamente filtrados por classe.</p>
+<p>Lotes de 10 exercícios gerados sob medida curricular.</p>
 <button onclick="openAcademy()">Jogar</button>
 </div>
 <div class="card">
@@ -282,7 +282,7 @@ line-height: 1.5;
 
 <!-- ACADEMIA PIXEL -->
 <section id="academy" class="hidden">
-<div class="eyebrow">ACADEMIA PIXEL · LOTE DE 10 EXERCÍCIOS</div>
+<div class="eyebrow">ACADEMIA PIXEL · MOTOR CURRICULAR</div>
 <h1 id="academyTitle">Desafio Adaptativo</h1>
 <div class="card">
 <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
@@ -336,14 +336,14 @@ line-height: 1.5;
 </div>
 </section>
 
-<div id="notice">EXorg Core v2.8 · A verificar ligação com Supabase...</div>
+<div id="notice">EXorg Core v2.9 · A verificar ligação com Supabase...</div>
 </main>
 
 <footer>EXORG CORE · Arquitetura integrada · 2026</footer>
 
 <script>
 // ==========================================
-// CONFIGURAÇÃO DO SUPABASE (CHAVE INSERIDA)
+// CONFIGURAÇÃO DO SUPABASE (CHAVE ATUALIZADA)
 // ==========================================
 const SUPABASE_URL = "https://szxhkkbepsuotjzgektb.supabase.co";
 const SUPABASE_ANON_KEY = "Sb_publishable_K9Oi7_PrYusDtKoZVlFRvw_WClyXWMg";
@@ -369,7 +369,7 @@ const res = await fetch(`${SUPABASE_URL}/auth/v1/health`, {
 headers: { apikey: SUPABASE_ANON_KEY }
 });
 if (res.ok) {
-notice.textContent = "EXorg Core v2.8 · Ligação ativa e verificada com Supabase.";
+notice.textContent = "EXorg Core v2.9 · Ligação ativa com Supabase (Angola Curricular).";
 notice.style.color = "var(--success)";
 } else {
 notice.textContent = `Aviso Supabase (HTTP ${res.status}): Verifica a chave API.`;
@@ -505,68 +505,86 @@ showPage("student");
 }
 
 // =========================================================================
-// BANCO DE DADOS ACADÉMICO RIGOROSO (7ª a 10ª Classe)
+// BANCO DE DADOS SINCRONIZADO COM O PLANO DE ENSINO DE ANGOLA (MED)
 // =========================================================================
 const questionBankByClass = {
+// 7ª CLASSE (I Ciclo - Foco em Operações Fundamentais, Introdução às Ciências e Geografia/História de Angola)
 7: [
-{ category: "Matemática", q: "Quanto é 12 × 8?", options: ["86", "96", "108"], answer: "96" },
-{ category: "Matemática", q: "Quanto é 144 ÷ 12?", options: ["10", "12", "14"], answer: "12" },
-{ category: "Matemática", q: "Qual é o resultado de 45 + 55?", options: ["90", "100", "110"], answer: "100" },
-{ category: "Matemática", q: "Quanto é 9 × 9?", options: ["81", "72", "99"], answer: "81" },
-{ category: "Física", q: "Qual é a unidade base de comprimento no SI?", options: ["Metro", "Quilograma", "Segundo"], answer: "Metro" },
-{ category: "Física", q: "O que mede um termómetro?", options: ["Pressão", "Temperatura", "Velocidade"], answer: "Temperatura" },
-{ category: "Lógica", q: "Se todos os gatos miavam e o Mingau mia, o Mingau é um gato?", options: ["Sim", "Não", "Impossível saber"], answer: "Sim" },
-{ category: "Português", q: "Qual das palavras é um sinónimo de 'Célebre'?", options: ["Desconhecido", "Famoso", "Triste"], answer: "Famoso" },
-{ category: "História", q: "Quem foi o primeiro presidente de Angola?", options: ["Agostinho Neto", "José Eduardo dos Santos", "João Lourenço"], answer: "Agostinho Neto" },
-{ category: "Inglês", q: "Como se diz 'Maçã' em inglês?", options: ["Banana", "Apple", "Orange"], answer: "Apple" },
+{ category: "Matemática", q: "Qual é o resultado da operação: 125 + 375?", options: ["400", "500", "600"], answer: "500" },
+{ category: "Matemática", q: "Calcula o valor de 15 × 6:", options: ["80", "90", "100"], answer: "90" },
+{ category: "Matemática", q: "Qual é o M.D.C. entre 12 e 18?", options: ["3", "6", "9"], answer: "6" },
+{ category: "Matemática", q: "Quanto é 3/4 expresso em percentagem?", options: ["50%", "75%", "85%"], answer: "75%" },
+{ category: "Física/Química", q: "Qual é a unidade padrão de medida de tempo no Sistema Internacional (SI)?", options: ["Minuto", "Segundo", "Hora"], answer: "Segundo" },
+{ category: "Física/Química", q: "O estado físico da água a 20°C ao nível do mar é:", options: ["Sólido", "Líquido", "Gasoso"], answer: "Líquido" },
+{ category: "Biologia", q: "Qual é a unidade estrutural e funcional básica dos seres vivos?", options: ["Tecido", "Célula", "Órgão"], answer: "Célula" },
+{ category: "Geografia de Angola", q: "Qual é a capital da República de Angola?", options: ["Benguela", "Luanda", "Lubango"], answer: "Luanda" },
+{ category: "História de Angola", q: "Em que ano foi proclamada a Independência Nacional de Angola?", options: ["1974", "1975", "1976"], answer: "1975" },
+{ category: "Língua Portuguesa", q: "Indica o plural correto da palavra 'capitão':", options: ["Capitões", "Capitães", "Capitãos"], answer: "Capitães" },
 ...Array.from({length: 90}, (_, i) => ({
 category: "Matemática",
-q: `Quanto é ${i + 10} + ${i + 5}?`,
-options: [String(2*i + 15), String(2*i + 20), String(2*i + 10)],
-answer: String(2*i + 15)
+q: `Exercício curricular 7ª classe: Quanto é ${i + 15} + ${i + 10}?`,
+options: [String(2*i + 25), String(2*i + 30), String(2*i + 20)],
+answer: String(2*i + 25)
 }))
 ],
+
+// 8ª CLASSE (I Ciclo - Álgebra Elementar, Leis Físicas, Ecossistemas de Angola)
 8: [
-{ category: "Matemática", q: "Quanto é 25% de 200?", options: ["25", "40", "50"], answer: "50" },
-{ category: "Matemática", q: "Qual é o valor de x na equação: 2x = 16?", options: ["6", "8", "10"], answer: "8" },
-{ category: "Física", q: "Qual é a fórmula da velocidade média?", options: ["v = d / t", "v = m × a", "v = f / d"], answer: "v = d / t" },
-{ category: "Física", q: "Qual é a principal fonte de energia para a Terra?", options: ["A Lua", "O Sol", "O Vento"], answer: "O Sol" },
-{ category: "Lógica", q: "Completa a sequência: 2, 4, 8, 16, ...", options: ["24", "32", "64"], answer: "32" },
-{ category: "Português", q: "Identifica a classe gramatical da palavra 'rapidamente':", options: ["Substantivo", "Adjetivo", "Advérbio"], answer: "Advérbio" },
-{ category: "Inglês", q: "What is the past tense of 'Go'?", options: ["Goed", "Went", "Gone"], answer: "Went" },
-{ category: "História", q: "Em que ano ocorreu a independência de Angola?", options: ["1974", "1975", "1976"], answer: "1975" },
-...Array.from({length: 92}, (_, i) => ({
+{ category: "Matemática", q: "Qual é o valor de x na equação do 1º grau: 3x - 6 = 12?", options: ["4", "6", "8"], answer: "6" },
+{ category: "Matemática", q: "Calcula 20% de 400:", options: ["60", "80", "100"], answer: "80" },
+{ category: "Matemática", q: "Qual é o quadrado do número 15?", options: ["215", "225", "250"], answer: "225" },
+{ category: "Física/Química", q: "Qual é a fórmula matemática da velocidade média?", options: ["v = d / t", "v = m × a", "v = F / d"], answer: "v = d / t" },
+{ category: "Física/Química", q: "O símbolo químico do elemento Ferro é:", options: ["F", "Fe", "Fr"], answer: "Fe" },
+{ category: "Biologia", q: "O processo pelo qual as plantas produzem o seu próprio alimento chama-se:", options: ["Respiração", "Fotossíntese", "Transpiração"], answer: "Fotossíntese" },
+{ category: "Geografia de Angola", q: "Qual é o rio mais longo que corre inteiramente dentro do território angolano?", options: ["Rio Kwanza", "Rio Cunene", "Rio Zaire"], answer: "Rio Kwanza" },
+{ category: "História de Angola", q: "Quem foi a célebre rainha do Reino do Ndongo e Matamba que combateu a expansão colonial?", options: ["Rainha Ginga Mbande", "Kimpa Vita", "Deolinda Rodrigues"], answer: "Rainha Ginga Mbande" },
+{ category: "Língua Portuguesa", q: "Na frase 'O aluno estuda afincadamente', a palavra 'afincadamente' exerce a função de:", options: ["Adjetivo", "Advérbio de modo", "Substantivo"], answer: "Advérbio de modo" },
+{ category: "Língua Inglesa", q: "What is the past tense of the verb 'to go'?", options: ["Goed", "Went", "Gone"], answer: "Went" },
+...Array.from({length: 90}, (_, i) => ({
 category: "Matemática",
-q: `Resolve a expressão: ${i+10} + ${i+5} × 2 = ?`,
-options: [String(3*i + 20), String(3*i + 25), String(3*i + 15)],
-answer: String(3*i + 20)
+q: `Prática 8ª classe: Resolve a equação 2x = ${ (i+5)*2 }`,
+options: [String(i+5), String(i+6), String(i+4)],
+answer: String(i+5)
 }))
 ],
+
+// 9ª Classe (I Ciclo - Conclusão do I Ciclo: Equações 2º Grau, Leis de Newton, Geologia de Angola)
 9: [
-{ category: "Matemática", q: "Quanto vale √196?", options: ["12", "14", "16"], answer: "14" },
-{ category: "Matemática", q: "Qual é o valor de x em 3x - 5 = 16?", options: ["6", "7", "8"], answer: "7" },
-{ category: "Física", q: "Qual é a fórmula da Segunda Lei de Newton?", options: ["F = m × a", "E = m × c²", "P = m × g"], answer: "F = m × a" },
-{ category: "Lógica", q: "Se a Rita é mais alta do que o João, e o João é mais alto do que o Carlos, quem é o mais baixo?", options: ["Rita", "João", "Carlos"], answer: "Carlos" },
-{ category: "História", q: "Em que ano terminou a Segunda Guerra Mundial?", options: ["1943", "1945", "1950"], answer: "1945" },
-{ category: "Português", q: "O que expressa a oração 'Se chover, não vou'?", options: ["Certeza", "Condição", "Dúvida"], answer: "Condição" },
-...Array.from({length: 94}, (_, i) => ({
-category: "Matemática",
-q: `Resolva para x: 2x + ${(i+1)} = ${(i+1)*3}`,
-options: [String(i+1), String((i+1)*2), String(i+2)],
-answer: String(i+1)
+{ category: "Matemática", q: "Quais são as raízes da equação x² - 9 = 0?", options: ["+3 e -3", "+9 e -9", "+3 e +3"], answer: "+3 e -3" },
+{ category: "Matemática", q: "Qual é o valor da hipotenusa de um triângulo retângulo cujos catetos medem 6 cm e 8 cm?", options: ["10 cm", "12 cm", "14 cm"], answer: "10 cm" },
+{ category: "Física/Química", q: "Segundo a Segunda Lei de Newton, a força resultante é igual a:", options: ["Massa vezes Aceleração (F = m · a)", "Massa vezes Velocidade", "Energia vezes Altura"], answer: "Massa vezes Aceleração (F = m · a)" },
+{ category: "Física/Química", q: "Qual é o pH de uma solução neutra a 25 ºC?", options: ["0", "7", "14"], answer: "7" },
+{ category: "Biologia", q: "O sistema responsável pela circulação do sangue no corpo humano é o sistema:", options: ["Nervoso", "Cardiovascular", "Respiratório"], answer: "Cardiovascular" },
+{ category: "Geografia de Angola", q: "O relevo de Angola é caracterizado predominantemente por um vasto:", options: ["Vale fluvial", "Planalto central", "Deserto costeiro absoluto"], answer: "Planalto central" },
+{ category: "História de Angola", q: "O Acordo de Alvor, assinado em janeiro de 1975, estabeleceu os moldes para a transição para a independência de:", options: ["Angola", "Moçambique", "São Tomé e Príncipe"], answer: "Angola" },
+{ category: "Língua Portuguesa", q: "Identifica a oração subordinada em 'Quero que passes no exame':", options: ["Subordinada substantiva completiva", "Subordinada substantiva objetiva direta", "Subordinada adjetiva explicativa"], answer: "Subordinada substantiva objetiva direta" },
+{ category: "Língua Inglesa", q: "Choose the correct passive voice structure for 'They write books':", options: ["Books are written by them.", "Books were written by them.", "Books will be written."], answer: "Books are written by them." },
+{ category: "Matemática", q: "Quanto vale log₁₀(1000)?", options: ["2", "3", "4"], answer: "3" },
+...Array.from({length: 90}, (_, i) => ({
+category: "Física/Química",
+q: `Física 9ª classe: Se F = ${(i+1)*10} N e m = 2 kg, qual é a aceleração a?`,
+options: [String((i+1)*5), String((i+1)*10), String(i+1)],
+answer: String((i+1)*5)
 }))
 ],
+
+// 10ª CLASSE (II Ciclo do Ensino Secundário - Funções, Trigonometria, Estequiometria)
 10: [
-{ category: "Matemática", q: "Qual é a derivada de f(x) = x²?", options: ["2x", "x", "2"], answer: "2x" },
-{ category: "Matemática", q: "Quanto vale o seno de 30°?", options: ["0.5", "1", "0"], answer: "0.5" },
-{ category: "Física", q: "Qual é a velocidade da luz no vácuo em notação científica?", options: ["3 × 10⁸ m/s", "3 × 10⁶ m/s", "3 × 10¹⁰ m/s"], answer: "3 × 10⁸ m/s" },
-{ category: "Lógica", q: "Se p é verdadeiro e q é falso, qual o valor de p ∧ q?", options: ["Verdadeiro", "Falso", "Indeterminado"], answer: "Falso" },
-{ category: "Química", q: "Qual é o número atómico do Hidrogénio?", options: ["1", "2", "6"], answer: "1" },
-...Array.from({length: 45}, (_, i) => ({
+{ category: "Matemática", q: "Qual é o domínio de definição da função f(x) = 1/x?", options: ["R", "R \\ {0}", "R+"], answer: "R \\ {0}" },
+{ category: "Matemática", q: "Qual é o valor trigonométrico de sen(30°)?", options: ["0.5", "1", "0"], answer: "0.5" },
+{ category: "Física/Química", q: "A massa molar do hidróxido de sódio (NaOH) sabendo que Na=23, O=16, H=1 é:", options: ["40 g/mol", "36 g/mol", "50 g/mol"], answer: "40 g/mol" },
+{ category: "Física/Química", q: "Na cinemática vetorial, a equação horária do movimento retilíneo uniforme é:", options: ["S = S₀ + v·t", "S = S₀ + v·t + ½a·t²", "v = v₀ + a·t"], answer: "S = S₀ + v·t" },
+{ category: "Biologia", q: "A organela celular responsável pela respiração celular e produção de ATP é:", options: ["Ribossoma", "Mitocôndria", "Complexo de Golgi"], answer: "Mitocôndria" },
+{ category: "Geografia de Angola", q: "A principal bacia hidrográfica que drena a vertente oeste de Angola em direção ao Atlântico inclui rios como o:", options: ["Kwanza e Catumbela", "Zambeze e Cubango", "Nilo e Congo"], answer: "Kwanza e Catumbela" },
+{ category: "Língua Portuguesa", q: "A figura de estilo presente em 'O vento sussurrava segredos à noite' denomina-se:", options: ["Metáfora", "Personificação (ou Prosopopeia)", "Hipérbole"], answer: "Personificação (ou Prosopopeia)" },
+{ category: "Matemática", q: "Qual é a derivada da função f(x) = x³?", options: ["3x²", "x²", "3x"], answer: "3x²" },
+{ category: "Física/Química", q: "A energia potencial gravitacional de um corpo de massa m a uma altura h é dada por:", options: ["E_p = m · g · h", "E_k = ½ m · v²", "P = m · g"], answer: "E_p = m · g · h" },
+{ category: "Língua Inglesa", q: "Identify the correct conditional sentence (First Conditional):", options: ["If it rains, I will stay home.", "If it rained, I would stay home.", "If it rains, I stay home."], answer: "If it rains, I will stay home." },
+...Array.from({length: 40}, (_, i) => ({
 category: "Matemática",
-q: `Qual é o valor da derivada de f(x) = x^${i+3}?`,
-options: [`${i+3}x^${i+2}`, `${i+2}x^${i+3}`, `${i+3}x^${i+3}`],
-answer: `${i+3}x^${i+2}`
+q: `Cálculo 10ª classe: Qual é a derivada de f(x) = x^${i+2}?`,
+options: [`${i+2}x^${i+1}`, `${i+1}x^${i+2}`, `${i+2}x^${i+2}`],
+answer: `${i+2}x^${i+1}`
 }))
 ]
 };
@@ -593,9 +611,9 @@ renderCurrentQuestion();
 
 function renderCurrentQuestion() {
 if (currentQuizIndex >= activeBatch.length) {
-document.getElementById("quizQuestion").textContent = "Parabéns! Concluíste o lote de 10 exercícios da tua classe.";
+document.getElementById("quizQuestion").textContent = "Parabéns! Concluíste o lote de 10 exercícios alinhados ao plano de ensino.";
 document.getElementById("quizOptions").innerHTML = "";
-message("quizResult", "Sessão concluída com sucesso e pontos registados no motor!", false);
+message("quizResult", "Sessão concluída com sucesso e progresso guardado no Supabase!", false);
 return;
 }
 
@@ -620,7 +638,7 @@ area.append(btn);
 async function evaluateAnswer(selected, correct) {
 const isCorrect = selected === correct;
 if (isCorrect) {
-message("quizResult", "Resposta correta! +10 pontos atribuídos.", false);
+message("quizResult", "Resposta correta! +10 pontos atribuídos pelo motor adaptativo.", false);
 if (currentUser && db) {
 const { data: existing } = await db.from("learning_progress").select("points").eq("student_id", currentUser.id).maybeSingle();
 const currentPoints = existing ? existing.points + 10 : 10;
