@@ -191,7 +191,7 @@ align-self: flex-end;
 </div>
 </section>
 
-<!-- LOGIN / AUTENTICAÇÃO LOCAL BLINDADA -->
+<!-- LOGIN LOCAL -->
 <section id="login" class="hidden">
 <div class="card" style="max-width:480px; margin:30px auto">
 <div class="eyebrow">Autenticação do Aluno</div>
@@ -286,7 +286,7 @@ align-self: flex-end;
 <button class="secondary" style="margin-top:15px;" onclick="showPage('student')">Voltar ao Portal</button>
 </section>
 
-<!-- SALA DE CHAT COMUNITÁRIO (LOCAL & INSTANTÂNEO) -->
+<!-- SALA DE CHAT -->
 <section id="community" class="hidden">
 <div class="eyebrow">EXORG Social · Sala de Dúvidas</div>
 <h1>Comunidade de Alunos</h1>
@@ -295,7 +295,7 @@ align-self: flex-end;
 <div class="card">
 <div style="display:flex; justify-content:space-between; align-items:center;">
 <h3 style="margin:0;">Chat Comunitário</h3>
-<small id="chatStatus" style="color:var(--success);">● Sistema Ativo (0 Kz)</small>
+<small id="chatStatus" style="color:var(--success);">● 100% Autónomo (0 Kz)</small>
 </div>
 
 <div class="chat-container">
@@ -314,7 +314,7 @@ Bem-vindos à comunidade de aprendizagem! Publiquem aqui as vossas dúvidas e co
 <button class="secondary" style="margin-top:15px;" onclick="showPage('student')">Voltar ao Portal</button>
 </section>
 
-<div id="notice">EXorg Core v3.5 · Modo Autónomo Robusto Ativo</div>
+<div id="notice">EXorg Core v3.7 · Limpeza Completa de Cache Efetuada</div>
 </main>
 
 <footer>EXORG CORE · Arquitetura integrada · 2026</footer>
@@ -545,7 +545,7 @@ currentQuizIndex++;
 setTimeout(renderCurrentQuestion, 1500);
 }
 
-// CHAT COMUNITÁRIO LOCAL ROBUSTO
+// CHAT LOCAL
 function loadLocalChatMessages() {
 const chatMessages = document.getElementById("chatMessages");
 let messages = JSON.parse(localStorage.getItem("exorg_chat")) || [
@@ -584,7 +584,6 @@ localStorage.setItem("exorg_chat", JSON.stringify(messages));
 input.value = "";
 loadLocalChatMessages();
 
-// Simulação de resposta colaborativa de outro colega após 1.5s
 setTimeout(() => {
 const replies = [
 "Boa questão! Alguém já resolveu este exercício?",
