@@ -293,6 +293,41 @@ border-color: rgba(253, 224, 71, 0.48) !important;
 box-shadow: inset 0 1px 0 rgba(255,255,255,0.28), 0 0 38px -8px rgba(253, 224, 71, 0.32), 0 16px 36px rgba(0,0,0,0.65) !important;
 }
 
+
+.google-hero-btn {
+position: relative;
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 14px;
+width: 100%;
+padding: 14px 18px;
+border-radius: 18px;
+background: linear-gradient(135deg, rgba(255,255,255,0.14), rgba(59,130,246,0.12) 55%, rgba(245,158,11,0.14));
+border: 1px solid rgba(253,224,71,0.45);
+box-shadow: 0 12px 32px -10px rgba(37,99,235,0.45), inset 0 1px 0 rgba(255,255,255,0.28);
+backdrop-filter: blur(14px) saturate(145%);
+transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+cursor: pointer;
+}
+.google-hero-btn:hover {
+transform: translateY(-2px);
+border-color: rgba(96,165,250,0.85);
+box-shadow: 0 18px 40px -10px rgba(59,130,246,0.6), 0 0 24px -6px rgba(250,204,21,0.45), inset 0 1px 0 rgba(255,255,255,0.38);
+background: linear-gradient(135deg, rgba(255,255,255,0.2), rgba(59,130,246,0.18) 55%, rgba(245,158,11,0.2));
+}
+.google-hero-icon-ring {
+width: 42px;
+height: 42px;
+border-radius: 14px;
+background: #ffffff;
+display: flex;
+align-items: center;
+justify-content: center;
+box-shadow: 0 4px 14px rgba(0,0,0,0.28), 0 0 16px rgba(96,165,250,0.45);
+flex-shrink: 0;
+}
+
 </style>
 </head>
 <body data-panel-theme="obsidiana">
@@ -371,17 +406,59 @@ fill="none" stroke="#e0f2fe" stroke-width="1.6" stroke-linecap="round"/>
 </div>
 </div>
 <div class="flex flex-wrap items-center gap-2">
-<button type="button" id="btnToggleCreateView" class="btn-primary">Criar Conta</button>
-<button type="button" id="btnToggleLoginIdView" class="btn-secondary">Entrar com ID</button>
-<button type="button" id="btnQuickGoogleLogin" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/95 hover:bg-white text-slate-900 font-semibold text-xs shadow-lg transition border border-white/40 cursor-pointer">
-<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+<button type="button" id="btnToggleBackupId" class="btn-secondary text-xs">🔑 ID Áurea (Backup)</button>
+</div>
+</div>
+
+<!-- ENTRADA PRINCIPAL: LOGIN RÁPIDO COM GOOGLE DECORADO -->
+<div id="gateGoogleHeroCard" class="ex-panel ex-panel-accent p-5 sm:p-6 space-y-4">
+<div class="flex items-center justify-between gap-3">
+<div>
+<div class="flex items-center gap-2">
+<h2 class="font-aurea font-bold text-lg sm:text-xl text-white">Entrada Rápida Áurea</h2>
+<span class="font-mono-code text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/35">ONLINE</span>
+</div>
+<p class="text-xs text-slate-300/85 mt-0.5">Entra num clique com a tua conta Google — chats, manuais, S.A.G.A. e Φshicsψ ligados em tempo real.</p>
+</div>
+<span id="loginSyncBadge" class="font-mono-code text-[10px] text-emerald-400 shrink-0">Supabase + Rede</span>
+</div>
+
+<button type="button" id="btnQuickGoogleLogin" class="google-hero-btn group">
+<div class="flex items-center gap-3.5 min-w-0 text-left">
+<div class="google-hero-icon-ring">
+<svg class="w-5 h-5" viewBox="0 0 24 24" aria-hidden="true">
 <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
 <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/>
 <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/>
 <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/>
 </svg>
-<span>Entrar rápido com Google</span>
+</div>
+<div class="min-w-0">
+<div class="text-sm sm:text-base font-bold text-white tracking-wide">Continuar com Google</div>
+<div class="text-[11px] text-amber-200/90 font-mono-code">Acesso instantâneo • Conta sincronizada na nuvem</div>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<span class="hidden sm:inline-block font-mono-code text-[10px] px-2.5 py-1 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200">PRINCIPAL</span>
+<span class="w-8 h-8 rounded-full bg-white/10 group-hover:bg-white/20 flex items-center justify-center text-white text-sm transition">→</span>
+</div>
 </button>
+
+<div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px] text-slate-400">
+<span>Sem necessidade de pedir ID manual • Comunicação e notas ativas</span>
+<button type="button" id="btnOpenBackupFromHero" class="text-amber-300 hover:text-amber-200 underline underline-offset-2 font-semibold cursor-pointer">
+Tens um ID Áurea (Backup)? Clica aqui
+</button>
+</div>
+</div>
+
+<!-- SISTEMA DE ID ÁUREA (MODO BACKUP OPCIONAL) -->
+<div id="backupIdGateWrap" class="hidden space-y-3">
+<div class="flex flex-wrap items-center justify-between gap-2 px-1">
+<span class="font-mono-code text-[11px] text-amber-300">MODO BACKUP • CHAVE ÁUREA MANUAL</span>
+<div class="flex gap-2">
+<button type="button" id="btnToggleCreateView" class="btn-primary text-xs">Criar Conta com ID</button>
+<button type="button" id="btnToggleLoginIdView" class="btn-secondary text-xs">Entrar com ID</button>
 </div>
 </div>
 
@@ -391,7 +468,7 @@ fill="none" stroke="#e0f2fe" stroke-width="1.6" stroke-linecap="round"/>
 <h2 class="font-bold text-lg text-white">Criar Nova Conta (Chave Áurea)</h2>
 <p class="text-xs text-slate-400">Introduz o <strong class="text-amber-300">ID exclusivo</strong> fornecido pelo Administrador. Um ID = Uma conta.</p>
 </div>
-<span id="loginSyncBadge" class="font-mono-code text-[10px] text-emerald-400">Firestore + Rede</span>
+<span class="font-mono-code text-[10px] text-amber-300">Backup ID</span>
 </div>
 
 <div class="flex items-center gap-3.5 p-3 rounded-2xl bg-[#050507] border border-white/10 mb-4">
@@ -492,6 +569,8 @@ fill="none" stroke="#e0f2fe" stroke-width="1.6" stroke-linecap="round"/>
 <span>Continuar com Conta Google</span>
 </button>
 </div>
+</div>
+
 </div>
 
 <div class="ex-panel p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
@@ -1825,7 +1904,7 @@ const realUsers = (state.users || []).filter((u) => !String(u.id).startsWith("AD
 if (realUsers.length) {
 await supaFetch("exorg_users?on_conflict=id", "POST", realUsers.map((u) => ({
 id: u.id, name: u.name, email: u.email || null, auth_provider: u.authProvider || "aurea_id", google_sub: u.googleSub || "", classe: u.classe, curso: u.curso, turma: u.turma, role: u.role,
-avatar: (u.avatar || "").slice(0, 8000), xp: u.xp || 0, balance: u.balance || 0, psych: u.psych || ""
+avatar: (u.avatar || "").slice(0, 8000), xp: u.xp || 0, balance: u.balance || 0, psych: u.psych || "", friends: u.friends || [], blocked: u.blocked || []
 })), { "Prefer": "resolution=merge-duplicates,return=minimal" });
 }
 if ((state.grades || []).length) {
@@ -1864,7 +1943,7 @@ createdAt: r.created_at, activatedAt: r.activated_at || "", history: r.history |
 if (Array.isArray(users) && users.length) {
 users.forEach((su) => {
 const idx = state.users.findIndex((lu) => lu.id === su.id);
-const mapped = { id: su.id, name: su.name, email: su.email || "", authProvider: su.auth_provider || "aurea_id", googleSub: su.google_sub || "", classe: su.classe, curso: su.curso, turma: su.turma, role: su.role, avatar: su.avatar || defaultAvatar(state.accentColor), xp: su.xp || 0, balance: Number(su.balance || 0), psych: su.psych || "", friends: [], blocked: [] };
+const mapped = { id: su.id, name: su.name, email: su.email || "", authProvider: su.auth_provider || "aurea_id", googleSub: su.google_sub || "", classe: su.classe, curso: su.curso, turma: su.turma, role: su.role, avatar: su.avatar || defaultAvatar(state.accentColor), xp: su.xp || 0, balance: Number(su.balance || 0), psych: su.psych || "", friends: Array.isArray(su.friends) ? su.friends : [], blocked: Array.isArray(su.blocked) ? su.blocked : [] };
 if (idx >= 0) state.users[idx] = Object.assign(state.users[idx], mapped);
 else state.users.push(mapped);
 });
@@ -1875,6 +1954,7 @@ state.grades = grades.map((g) => ({ id: g.id, studentId: g.student_id, studentNa
 if (Array.isArray(exams)) {
 state.examResults = exams.map((e) => ({ id: e.id, studentId: e.student_id, studentName: e.student_name, subject: e.subject, mode: e.mode, score: Number(e.score), pct: Number(e.pct), time: new Date(e.submitted_at).toLocaleString("pt-PT") }));
 }
+await pullSupabaseChatMessages();
 setSupabaseBadge("SUPABASE SQL ATIVO ✓", true);
 renderAll();
 return true;
@@ -1882,6 +1962,39 @@ return true;
 setSupabaseBadge("SUPABASE: ERRO DE LIGAÇÃO", false);
 return false;
 }
+}
+async function pullSupabaseChatMessages() {
+const cfg = getSupabaseCfg();
+if (!cfg.url || !cfg.key) return false;
+try {
+const [msgs, dms] = await Promise.all([
+supaFetch("exorg_messages?select=*&order=created_at.asc&limit=150"),
+supaFetch("exorg_dm_messages?select=*&order=created_at.asc&limit=150")
+]);
+if (Array.isArray(msgs) && msgs.length) {
+const gen = [];
+const rooms = {};
+msgs.forEach((m) => {
+const t = m.created_at ? new Date(m.created_at).toLocaleTimeString("pt-PT", { hour: "2-digit", minute: "2-digit" }) : "";
+const item = { sender: m.sender, meta: m.meta || "", time: t, text: m.text, secret: Boolean(m.secret) };
+if (m.room_key === "GENERAL") gen.push(item);
+else { rooms[m.room_key] = rooms[m.room_key] || []; rooms[m.room_key].push(item); }
+});
+state.generalMessages = gen;
+state.roomMessages = Object.assign({}, state.roomMessages || {}, rooms);
+}
+if (Array.isArray(dms) && dms.length) {
+const threads = {};
+dms.forEach((d) => {
+const t = d.created_at ? new Date(d.created_at).toLocaleTimeString("pt-PT", { hour: "2-digit", minute: "2-digit" }) : "";
+threads[d.thread_key] = threads[d.thread_key] || [];
+threads[d.thread_key].push({ from: d.sender, time: t, text: d.text, secret: false });
+});
+state.dmThreads = Object.assign({}, state.dmThreads || {}, threads);
+}
+if (state.isLoggedIn) { renderGroupChat(); renderDmChat(); }
+return true;
+} catch (_) { return false; }
 }
 function syncAll(source = "local") { pushSupabaseState().catch(() => {}); state.lastSyncStamp = Date.now(); try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {} if (netChannel && source !== "remote") { try { netChannel.postMessage({ type: "EXORG_MT_SYNC", payload: state }); } catch (_) {} } patchFirestore().catch(() => {}); }
 async function patchFirestore() { try { const tok = rotateToken(); if (!tok) { setSyncText("Supabase + Rede"); return; } const resp = await fetch(`${FIRESTORE_DOC_URL}?key=${encodeURIComponent(tok)}`, { method: "PATCH", headers: { "Content-Type": "application/json", "X-Goog-Api-Key": tok }, body: JSON.stringify({ fields: { stamp: { integerValue: String(state.lastSyncStamp || Date.now()) }, updatedAt: { stringValue: new Date().toISOString() }, usersCount: { integerValue: String((state.users || []).length) }, admsCount: { integerValue: String((state.activeAdms || []).length) }, snapshot: { stringValue: JSON.stringify(state).slice(0, 65000) } } }) }); setSyncText(resp.ok ? `Firestore ${FIRESTORE_PROJECT} (Online)` : `Firestore ${FIRESTORE_PROJECT} + Rede`); } catch (_) { setSyncText(`Rede & Espelho (${FIRESTORE_PROJECT})`); } }
@@ -2089,7 +2202,7 @@ return;
 }
 const msgObj = { sender: `${me.name} (${me.id})`, meta: `${me.classe} • ${me.turma}`, time, text, secret: false };
 if (targetRoom === "GENERAL") state.generalMessages.push(msgObj); else { state.roomMessages = state.roomMessages || {}; state.roomMessages[targetRoom] = state.roomMessages[targetRoom] || []; state.roomMessages[targetRoom].push(msgObj); }
-if (inp) inp.value = ""; syncAll(); renderGroupChat();
+if (inp) inp.value = ""; supaFetch("exorg_messages", "POST", [{ room_key: targetRoom, sender: msgObj.sender, meta: msgObj.meta, text: msgObj.text, secret: Boolean(msgObj.secret) }], { "Prefer": "return=minimal" }).catch(() => {}); syncAll(); renderGroupChat();
 }
 function isBlockedBidirectional(idA, idB) { const a = (state.users || []).find((u) => u.id === idA), b = (state.users || []).find((u) => u.id === idB); return Boolean((a && Array.isArray(a.blocked) && a.blocked.includes(idB)) || (b && Array.isArray(b.blocked) && b.blocked.includes(idA))); }
 function renderFriendsAndBlocked() {
@@ -2117,7 +2230,7 @@ if (dmSelect) { const prev = dmSelect.value; dmSelect.innerHTML = ""; const allo
 }
 function getDmThreadKey(a, b) { return [a, b].sort().join("::"); }
 function renderDmChat() { const box = document.getElementById("dmMessagesBox"), peerId = document.getElementById("selectDmRecipient")?.value || "", me = getActiveUser(); if (!box) return; box.innerHTML = ""; if (!me || !peerId) { box.innerHTML = "<p class='text-xs text-slate-500'>Seleciona um amigo.</p>"; return; } if (isBlockedBidirectional(me.id, peerId)) { box.innerHTML = "<p class='text-xs text-[#ff2432]'>Bloqueio ativo.</p>"; return; } const list = (state.dmThreads && state.dmThreads[getDmThreadKey(me.id, peerId)]) || []; if (!list.length) { box.innerHTML = "<p class='text-xs text-slate-500'>Sem mensagens.</p>"; return; } list.forEach((m) => { const d = document.createElement("div"); d.className = "p-2.5 rounded-2xl border backdrop-blur-md " + getBubbleStyleClass(); d.innerHTML = `<div class="flex items-center justify-between font-mono-code text-[10px] text-slate-400 mb-1"><strong class="text-white">${escapeHtml(m.from)}</strong><span>${escapeHtml(m.time)}</span></div><div class="text-xs text-slate-100">${escapeHtml(m.text)}</div>`; box.appendChild(d); }); box.scrollTop = box.scrollHeight; }
-function handleDmMessageSubmit(ev) { ev.preventDefault(); const peerId = document.getElementById("selectDmRecipient")?.value || "", inp = document.getElementById("inputDmMessage"), text = (inp?.value || "").trim(), me = getActiveUser(); if (!me || !peerId || !text) return; if (isBlockedBidirectional(me.id, peerId)) { showToast("Utilizador bloqueado."); return; } const key = getDmThreadKey(me.id, peerId); state.dmThreads = state.dmThreads || {}; state.dmThreads[key] = state.dmThreads[key] || []; state.dmThreads[key].push({ from: `${me.name} (${me.id})`, time: new Date().toLocaleTimeString("pt-PT", { hour: "2-digit", minute: "2-digit" }), text, secret: false }); if (inp) inp.value = ""; syncAll(); renderDmChat(); }
+function handleDmMessageSubmit(ev) { ev.preventDefault(); const peerId = document.getElementById("selectDmRecipient")?.value || "", inp = document.getElementById("inputDmMessage"), text = (inp?.value || "").trim(), me = getActiveUser(); if (!me || !peerId || !text) return; if (isBlockedBidirectional(me.id, peerId)) { showToast("Utilizador bloqueado."); return; } const key = getDmThreadKey(me.id, peerId); state.dmThreads = state.dmThreads || {}; state.dmThreads[key] = state.dmThreads[key] || []; const dmSender = `${me.name} (${me.id})`; state.dmThreads[key].push({ from: dmSender, time: new Date().toLocaleTimeString("pt-PT", { hour: "2-digit", minute: "2-digit" }), text, secret: false }); if (inp) inp.value = ""; supaFetch("exorg_dm_messages", "POST", [{ thread_key: key, sender: dmSender, text }], { "Prefer": "return=minimal" }).catch(() => {}); syncAll(); renderDmChat(); }
 
 const MANUAL_CURRICULUM_DB = {
 "7.ª Classe": {
@@ -3475,6 +3588,16 @@ launchSupabaseGoogleOAuth();
 openGoogleQuickModal();
 }
 }
+
+function toggleBackupIdGate(forceShow) {
+const w = document.getElementById("backupIdGateWrap");
+if (!w) return;
+const show = typeof forceShow === "boolean" ? forceShow : w.classList.contains("hidden");
+w.classList.toggle("hidden", !show);
+}
+document.getElementById("btnToggleBackupId")?.addEventListener("click", () => toggleBackupIdGate());
+document.getElementById("btnOpenBackupFromHero")?.addEventListener("click", () => toggleBackupIdGate(true));
+
 document.getElementById("btnQuickGoogleLogin")?.addEventListener("click", handleQuickGoogleTrigger);
 document.getElementById("btnQuickGoogleLoginAlt")?.addEventListener("click", handleQuickGoogleTrigger);
 const redirEl = document.getElementById("supabaseOAuthRedirectUrl");
@@ -3505,6 +3628,7 @@ const redirectTo = window.location.href.split("#")[0];
 window.location.href = `${cleanUrl}/auth/v1/authorize?provider=google&redirect_to=${encodeURIComponent(redirectTo)}`;
 });
 handleSupabaseOAuthCallback();
+setInterval(() => { if (state.isLoggedIn) pullSupabaseChatMessages().catch(() => {}); }, 4000);
 requestAnimationFrame(animateLoop); }
 requestAnimationFrame(animateLoop);
 });
