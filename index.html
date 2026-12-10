@@ -68,8 +68,8 @@ box-shadow: 0 0 14px -6px rgba(245, 158, 11, 0.55);
 .ex-panel {
 position: relative;
 background: linear-gradient(155deg, rgba(20, 24, 42, 0.48) 0%, rgba(10, 12, 22, 0.60) 100%);
-backdrop-filter: blur(12px) saturate(135%);
--webkit-backdrop-filter: blur(12px) saturate(135%);
+backdrop-filter: blur(6px) saturate(120%);
+-webkit-backdrop-filter: blur(6px) saturate(120%);
 border: var(--panel-border-w) solid var(--border-subtle);
 border-radius: var(--panel-radius);
 box-shadow:
@@ -81,8 +81,8 @@ transition: transform 0.16s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 
 body[data-panel-theme="vidro"] .ex-panel {
 background: linear-gradient(155deg, rgba(255, 255, 255, 0.10) 0%, rgba(15, 18, 34, 0.52) 100%);
-backdrop-filter: blur(14px) saturate(145%);
--webkit-backdrop-filter: blur(14px) saturate(145%);
+backdrop-filter: blur(6px) saturate(120%);
+-webkit-backdrop-filter: blur(6px) saturate(120%);
 border-color: rgba(255, 255, 255, 0.24);
 }
 
@@ -119,8 +119,8 @@ inset 0 1px 0 rgba(255, 255, 255, 0.28),
 .tab-pill {
 display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; border-radius: 999px;
 background: rgba(20, 24, 42, 0.58);
-backdrop-filter: blur(14px) saturate(150%);
--webkit-backdrop-filter: blur(14px) saturate(150%);
+backdrop-filter: blur(6px) saturate(120%);
+-webkit-backdrop-filter: blur(6px) saturate(120%);
 color: var(--text-muted); border: 1px solid rgba(255, 255, 255, 0.13);
 box-shadow: inset 0 1px 0 rgba(255,255,255,0.14);
 font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; touch-action: manipulation; transition: all 0.18s ease;
@@ -145,8 +145,8 @@ box-shadow: inset 0 1px 0 rgba(255,255,255,0.34), 0 6px 18px -6px rgba(139, 92, 
 .btn-secondary {
 display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 14px; border-radius: 13px;
 background: rgba(255, 255, 255, 0.07);
-backdrop-filter: blur(12px);
--webkit-backdrop-filter: blur(12px);
+backdrop-filter: blur(6px);
+-webkit-backdrop-filter: blur(6px);
 color: var(--text-main); border: 1px solid rgba(255, 255, 255, 0.15);
 box-shadow: inset 0 1px 0 rgba(255,255,255,0.16);
 font-size: 12px; font-weight: 600; cursor: pointer; touch-action: manipulation; transition: all 0.16s ease;
@@ -196,8 +196,8 @@ position: fixed; left: 50%; bottom: 12px; transform: translateX(-50%);
 z-index: 860; display: flex; align-items: center; gap: 6px; padding: 7px 10px;
 border-radius: 999px;
 background: linear-gradient(155deg, rgba(24, 28, 50, 0.74), rgba(10, 12, 22, 0.82));
-backdrop-filter: blur(26px) saturate(185%);
--webkit-backdrop-filter: blur(26px) saturate(185%);
+backdrop-filter: blur(8px) saturate(130%);
+-webkit-backdrop-filter: blur(8px) saturate(130%);
 border: 1px solid rgba(255, 255, 255, 0.22);
 box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 14px 36px rgba(0, 0, 0, 0.75);
 max-width: calc(100vw - 24px);
@@ -218,8 +218,8 @@ box-shadow: inset 0 1px 0 rgba(255,255,255,0.28), 0 0 14px -4px rgba(6, 182, 212
 .saga-float-widget {
 position: fixed; right: 14px; bottom: 84px; width: 74px; height: 74px; border-radius: 22px;
 background: rgba(14, 17, 32, 0.78);
-backdrop-filter: blur(18px) saturate(170%);
--webkit-backdrop-filter: blur(18px) saturate(170%);
+backdrop-filter: blur(6px) saturate(125%);
+-webkit-backdrop-filter: blur(6px) saturate(125%);
 border: 1.5px solid rgba(139, 92, 246, 0.65);
 box-shadow: inset 0 1px 0 rgba(255,255,255,0.25), 0 12px 28px rgba(0,0,0,0.8), 0 0 18px rgba(139, 92, 246, 0.35);
 z-index: 850; cursor: pointer; touch-action: manipulation; overflow: hidden; padding: 0;
@@ -306,7 +306,7 @@ border-radius: 18px;
 background: linear-gradient(135deg, rgba(255,255,255,0.14), rgba(59,130,246,0.12) 55%, rgba(245,158,11,0.14));
 border: 1px solid rgba(253,224,71,0.45);
 box-shadow: 0 12px 32px -10px rgba(37,99,235,0.45), inset 0 1px 0 rgba(255,255,255,0.28);
-backdrop-filter: blur(14px) saturate(145%);
+backdrop-filter: blur(6px) saturate(120%);
 transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, background 0.22s ease;
 cursor: pointer;
 }
@@ -2035,14 +2035,14 @@ if (!colors.includes(hex)) colors.push(hex); idx += 1;
 return colors.slice(0, 100);
 }
 const PALETTE_100 = generatePalette100();
-function applyAccentColor(hex) {
+function applyAccentColor(hex, skipSync = false) {
 if (!/^#[0-9a-fA-F]{6}$/.test(hex)) return;
 const clean = hex.toLowerCase(); state.accentColor = clean;
 document.documentElement.style.setProperty("--accent", clean); document.documentElement.style.setProperty("--accent-bright", clean);
 document.documentElement.style.setProperty("--accent-soft", `${clean}28`); document.documentElement.style.setProperty("--accent-glow", `${clean}60`); document.documentElement.style.setProperty("--border-accent", `${clean}78`);
 const hexTag = document.getElementById("currentAccentHex"); if (hexTag) hexTag.textContent = clean;
 const picker = document.getElementById("inputColorPicker"); if (picker) picker.value = clean;
-renderPalette100(); drawAccessQrCode(); syncAll();
+if (!skipSync) { renderPalette100(); drawAccessQrCode(); syncAll(); }
 }
 function renderPalette100() {
 const grid = document.getElementById("palette100Grid"); if (!grid) return; grid.innerHTML = "";
@@ -2208,7 +2208,7 @@ renderChatRoomControls();
 const box = document.getElementById("groupMessagesBox"), me = getActiveUser(); if (!box || !me) return;
 const roomKey = getEffectiveRoomKey(me), list = roomKey === "GENERAL" ? (state.generalMessages || []) : ((state.roomMessages && state.roomMessages[roomKey]) || []);
 box.innerHTML = ""; if (!list.length) { box.innerHTML = spaceEmptyHtml("Órbita Silenciosa", "Envia a primeira mensagem para a turma."); return; }
-list.forEach((m) => { const div = document.createElement("div"); div.className = "p-2.5 rounded-2xl border backdrop-blur-md " + (m.secret ? "bg-amber-500/15 border-amber-400/50" : getBubbleStyleClass()); div.innerHTML = `<div class="flex items-center justify-between font-mono-code text-[10px] text-slate-400 mb-1"><span><strong class="text-white">${escapeHtml(m.sender)}</strong> • ${escapeHtml(m.meta || "")}</span><span>${escapeHtml(m.time || "")}</span></div><div class="text-xs text-slate-100">${escapeHtml(m.text)}</div>`; box.appendChild(div); });
+list.forEach((m) => { const div = document.createElement("div"); div.className = "p-2.5 rounded-2xl border " + (m.secret ? "bg-amber-500/15 border-amber-400/50" : getBubbleStyleClass()); div.innerHTML = `<div class="flex items-center justify-between font-mono-code text-[10px] text-slate-400 mb-1"><span><strong class="text-white">${escapeHtml(m.sender)}</strong> • ${escapeHtml(m.meta || "")}</span><span>${escapeHtml(m.time || "")}</span></div><div class="text-xs text-slate-100">${escapeHtml(m.text)}</div>`; box.appendChild(div); });
 box.scrollTop = box.scrollHeight;
 }
 function handleGroupMessageSubmit(ev) {
@@ -2249,7 +2249,7 @@ if (blockedBox) { blockedBox.innerHTML = ""; if (!bList.length) blockedBox.inner
 if (dmSelect) { const prev = dmSelect.value; dmSelect.innerHTML = ""; const allowed = fList.filter((fid) => !bList.includes(fid)); if (!allowed.length) dmSelect.innerHTML = "<option value=''>Adiciona um amigo na aba 3</option>"; else { allowed.forEach((fid) => { const u = (state.users || []).find((x) => x.id === fid), opt = document.createElement("option"); opt.value = fid; opt.textContent = `${u ? u.name : fid} (${fid})`; dmSelect.appendChild(opt); }); if (prev && allowed.includes(prev)) dmSelect.value = prev; } }
 }
 function getDmThreadKey(a, b) { return [a, b].sort().join("::"); }
-function renderDmChat() { const box = document.getElementById("dmMessagesBox"), peerId = document.getElementById("selectDmRecipient")?.value || "", me = getActiveUser(); if (!box) return; box.innerHTML = ""; if (!me || !peerId) { box.innerHTML = "<p class='text-xs text-slate-500'>Seleciona um amigo.</p>"; return; } if (isBlockedBidirectional(me.id, peerId)) { box.innerHTML = "<p class='text-xs text-[#ff2432]'>Bloqueio ativo.</p>"; return; } const list = (state.dmThreads && state.dmThreads[getDmThreadKey(me.id, peerId)]) || []; if (!list.length) { box.innerHTML = "<p class='text-xs text-slate-500'>Sem mensagens.</p>"; return; } list.forEach((m) => { const d = document.createElement("div"); d.className = "p-2.5 rounded-2xl border backdrop-blur-md " + getBubbleStyleClass(); d.innerHTML = `<div class="flex items-center justify-between font-mono-code text-[10px] text-slate-400 mb-1"><strong class="text-white">${escapeHtml(m.from)}</strong><span>${escapeHtml(m.time)}</span></div><div class="text-xs text-slate-100">${escapeHtml(m.text)}</div>`; box.appendChild(d); }); box.scrollTop = box.scrollHeight; }
+function renderDmChat() { const box = document.getElementById("dmMessagesBox"), peerId = document.getElementById("selectDmRecipient")?.value || "", me = getActiveUser(); if (!box) return; box.innerHTML = ""; if (!me || !peerId) { box.innerHTML = "<p class='text-xs text-slate-500'>Seleciona um amigo.</p>"; return; } if (isBlockedBidirectional(me.id, peerId)) { box.innerHTML = "<p class='text-xs text-[#ff2432]'>Bloqueio ativo.</p>"; return; } const list = (state.dmThreads && state.dmThreads[getDmThreadKey(me.id, peerId)]) || []; if (!list.length) { box.innerHTML = "<p class='text-xs text-slate-500'>Sem mensagens.</p>"; return; } list.forEach((m) => { const d = document.createElement("div"); d.className = "p-2.5 rounded-2xl border " + getBubbleStyleClass(); d.innerHTML = `<div class="flex items-center justify-between font-mono-code text-[10px] text-slate-400 mb-1"><strong class="text-white">${escapeHtml(m.from)}</strong><span>${escapeHtml(m.time)}</span></div><div class="text-xs text-slate-100">${escapeHtml(m.text)}</div>`; box.appendChild(d); }); box.scrollTop = box.scrollHeight; }
 function handleDmMessageSubmit(ev) { ev.preventDefault(); const peerId = document.getElementById("selectDmRecipient")?.value || "", inp = document.getElementById("inputDmMessage"), text = (inp?.value || "").trim(), me = getActiveUser(); if (!me || !peerId || !text) return; if (isBlockedBidirectional(me.id, peerId)) { showToast("Utilizador bloqueado."); return; } const key = getDmThreadKey(me.id, peerId); state.dmThreads = state.dmThreads || {}; state.dmThreads[key] = state.dmThreads[key] || []; const dmSender = `${me.name} (${me.id})`; state.dmThreads[key].push({ from: dmSender, time: new Date().toLocaleTimeString("pt-PT", { hour: "2-digit", minute: "2-digit" }), text, secret: false }); if (inp) { inp.value = ""; inp.focus(); } syncAll("local", true); renderDmChat(); supaFetch("exorg_dm_messages", "POST", [{ thread_key: key, sender: dmSender, text }], { "Prefer": "return=minimal" }).then(() => pullSupabaseChatMessages(true)).catch(() => {}); }
 
 const MANUAL_CURRICULUM_DB = {
@@ -2678,7 +2678,7 @@ function renderAiConversation() {
 const box = document.getElementById("studentAiChatBox"); if (!box) return; box.innerHTML = "";
 aiConversation.forEach((m) => {
 const d = document.createElement("div");
-d.className = "p-2.5 rounded-2xl border backdrop-blur-md " + getBubbleStyleClass();
+d.className = "p-2.5 rounded-2xl border " + getBubbleStyleClass();
 d.innerHTML = `<div class="font-mono-code text-[10px] ${m.role === "LYNX" ? "text-cyan-300" : "text-amber-300"} mb-1">${escapeHtml(m.role)}</div><div class="text-xs text-slate-100 whitespace-pre-line">${escapeHtml(m.text)}</div>`;
 box.appendChild(d);
 });
@@ -3237,7 +3237,7 @@ return `<div><div class="flex justify-between mb-0.5"><span class="text-slate-20
 function renderAll() { renderAureaDashboard(); const me = getActiveUser(), av = me?.avatar || defaultAvatar(state.accentColor); const hAv = document.getElementById("headerAvatar"), sAv = document.getElementById("settingsAvatarImg"); if (hAv) hAv.src = av; if (sAv) sAv.src = av; if (me) { const hName = document.getElementById("headerUserName"), hId = document.getElementById("headerUserId"), hTurma = document.getElementById("headerTurmaPill"); if (hName) hName.textContent = me.name; if (hId) hId.textContent = me.id; if (hTurma) hTurma.textContent = `${me.classe} • ${me.turma}`; } applyPanelDecorations(); renderPalette100(); renderHomeWidgets(); renderGroupChat(); renderFriendsAndBlocked(); renderDmChat(); renderAiConversation(); renderFinanceAndManager(); renderExamArea(); renderMailboxAndComplaints(); renderAdmPanel(); drawAccessQrCode(); }
 
 document.addEventListener("DOMContentLoaded", () => {
-applyAccentColor(state.accentColor || "#8b5cf6"); applyPanelDecorations(); runShatterSimulation(""); renderStageVisibility(); renderAll();
+applyAccentColor(state.accentColor || "#8b5cf6", true); applyPanelDecorations(); renderStageVisibility(); renderAll();
 if (state.isLoggedIn && getActiveUser()) switchPanel(state.activePanel || "panel-inicio");
 startExamClock();
 document.getElementById("btnToggleCreateView")?.addEventListener("click", () => showGateView("create"));
@@ -3458,13 +3458,13 @@ actx.beginPath(); actx.arc(w / 2 + Math.cos(a) * 42, h / 2 + Math.sin(a) * 42, 4
 }
 }
 const lynxAiMainCanvas = document.getElementById("lynxAiMainCanvas");
-let animTick = 0;
-function animateLoop() {
-animTick++;
-if (state.isLoggedIn && (animTick % 2 === 0)) {
+let lastAnimTime = 0;
+function animateLoop(now) {
+if (state.isLoggedIn && document.visibilityState === "visible" && (!now || now - lastAnimTime >= 48)) {
+lastAnimTime = now || performance.now();
 if (state.activePanel === "panel-shatter") renderShatterLoop();
-if (state.activePanel === "panel-inicio" && crowStageCanvas) drawCrowCycle(crowStageCanvas, false);
-if (state.activePanel === "panel-ia") {
+else if (state.activePanel === "panel-inicio" && crowStageCanvas) drawCrowCycle(crowStageCanvas, false);
+else if (state.activePanel === "panel-ia") {
 if (lynxAiMainCanvas) drawCrowCycle(lynxAiMainCanvas, false);
 drawAiTopicAnim();
 }
