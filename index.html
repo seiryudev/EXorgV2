@@ -1963,14 +1963,28 @@ setSupabaseBadge("SUPABASE: ERRO DE LIGAÇÃO", false);
 return false;
 }
 }
-async function pullSupabaseChatMessages() {
+let isPullingChat = false;
+let lastChatDigest = "";
+let supaPushTimer = null;
+function scheduleSupabasePush() {
+if (supaPushTimer) clearTimeout(supaPushTimer);
+supaPushTimer = setTimeout(() => { pushSupabaseState().catch(() => {}); }, 1200);
+}
+async function pullSupabaseChatMessages(forceRender = false) {
+if (isPullingChat) return false;
 const cfg = getSupabaseCfg();
 if (!cfg.url || !cfg.key) return false;
+isPullingChat = true;
 try {
 const [msgs, dms] = await Promise.all([
-supaFetch("exorg_messages?select=*&order=created_at.asc&limit=150"),
-supaFetch("exorg_dm_messages?select=*&order=created_at.asc&limit=150")
+supaFetch("exorg_messages?select=id,room_key,sender,meta,text,secret,created_at&order=created_at.asc&limit=120"),
+supaFetch("exorg_dm_messages?select=id,thread_key,sender,text,created_at&order=created_at.asc&limit=120")
 ]);
+const lastM = Array.isArray(msgs) && msgs.length ? msgs[msgs.length - 1].id : 0;
+const lastD = Array.isArray(dms) && dms.length ? dms[dms.length - 1].id : 0;
+const digest = `${Array.isArray(msgs) ? msgs.length : 0}:${lastM}|${Array.isArray(dms) ? dms.length : 0}:${lastD}`;
+if (!forceRender && digest === lastChatDigest) return true;
+lastChatDigest = digest;
 if (Array.isArray(msgs) && msgs.length) {
 const gen = [];
 const rooms = {};
@@ -1992,11 +2006,17 @@ threads[d.thread_key].push({ from: d.sender, time: t, text: d.text, secret: fals
 });
 state.dmThreads = Object.assign({}, state.dmThreads || {}, threads);
 }
-if (state.isLoggedIn) { renderGroupChat(); renderDmChat(); }
+if (state.isLoggedIn && state.activePanel === "panel-chats") { renderGroupChat(); renderDmChat(); }
 return true;
 } catch (_) { return false; }
+finally { isPullingChat = false; }
 }
-function syncAll(source = "local") { pushSupabaseState().catch(() => {}); state.lastSyncStamp = Date.now(); try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {} if (netChannel && source !== "remote") { try { netChannel.postMessage({ type: "EXORG_MT_SYNC", payload: state }); } catch (_) {} } patchFirestore().catch(() => {}); }
+function syncAll(source = "local", skipSupaPush = false) {
+if (!skipSupaPush) scheduleSupabasePush();
+state.lastSyncStamp = Date.now();
+try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+if (netChannel && source !== "remote") { try { netChannel.postMessage({ type: "EXORG_MT_SYNC", payload: state }); } catch (_) {} }
+}
 async function patchFirestore() { try { const tok = rotateToken(); if (!tok) { setSyncText("Supabase + Rede"); return; } const resp = await fetch(`${FIRESTORE_DOC_URL}?key=${encodeURIComponent(tok)}`, { method: "PATCH", headers: { "Content-Type": "application/json", "X-Goog-Api-Key": tok }, body: JSON.stringify({ fields: { stamp: { integerValue: String(state.lastSyncStamp || Date.now()) }, updatedAt: { stringValue: new Date().toISOString() }, usersCount: { integerValue: String((state.users || []).length) }, admsCount: { integerValue: String((state.activeAdms || []).length) }, snapshot: { stringValue: JSON.stringify(state).slice(0, 65000) } } }) }); setSyncText(resp.ok ? `Firestore ${FIRESTORE_PROJECT} (Online)` : `Firestore ${FIRESTORE_PROJECT} + Rede`); } catch (_) { setSyncText(`Rede & Espelho (${FIRESTORE_PROJECT})`); } }
 async function pullFirestore() { try { const tok = rotateToken(); if (!tok) return; const resp = await fetch(`${FIRESTORE_DOC_URL}?key=${encodeURIComponent(tok)}`, { method: "GET", headers: { "X-Goog-Api-Key": tok } }); if (!resp.ok) return; const json = await resp.json(), fields = json && json.fields, remoteStamp = fields && fields.stamp ? Number(fields.stamp.integerValue || 0) : 0, rawSnap = fields && fields.snapshot ? fields.snapshot.stringValue : ""; if (rawSnap && remoteStamp > (state.lastSyncStamp || 0)) { const parsed = JSON.parse(rawSnap), keepLogin = state.isLoggedIn, keepUserId = state.currentUserId, keepAdmUnlocked = state.admUnlocked, keepAdmLevel = state.admLevel; state = Object.assign(createInitialState(), parsed, { isLoggedIn: keepLogin, currentUserId: keepUserId, admUnlocked: keepAdmUnlocked, admLevel: keepAdmLevel }); try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {} renderStageVisibility(); renderAll(); } } catch (_) {} }
 function setSyncText(txt) { const a = document.getElementById("headerSyncLabel"), b = document.getElementById("loginSyncBadge"); if (a) a.textContent = txt; if (b) b.textContent = txt; }
@@ -2202,7 +2222,7 @@ return;
 }
 const msgObj = { sender: `${me.name} (${me.id})`, meta: `${me.classe} • ${me.turma}`, time, text, secret: false };
 if (targetRoom === "GENERAL") state.generalMessages.push(msgObj); else { state.roomMessages = state.roomMessages || {}; state.roomMessages[targetRoom] = state.roomMessages[targetRoom] || []; state.roomMessages[targetRoom].push(msgObj); }
-if (inp) inp.value = ""; supaFetch("exorg_messages", "POST", [{ room_key: targetRoom, sender: msgObj.sender, meta: msgObj.meta, text: msgObj.text, secret: Boolean(msgObj.secret) }], { "Prefer": "return=minimal" }).catch(() => {}); syncAll(); renderGroupChat();
+if (inp) { inp.value = ""; inp.focus(); } syncAll("local", true); renderGroupChat(); supaFetch("exorg_messages", "POST", [{ room_key: targetRoom, sender: msgObj.sender, meta: msgObj.meta, text: msgObj.text, secret: Boolean(msgObj.secret) }], { "Prefer": "return=minimal" }).then(() => pullSupabaseChatMessages(true)).catch(() => {});
 }
 function isBlockedBidirectional(idA, idB) { const a = (state.users || []).find((u) => u.id === idA), b = (state.users || []).find((u) => u.id === idB); return Boolean((a && Array.isArray(a.blocked) && a.blocked.includes(idB)) || (b && Array.isArray(b.blocked) && b.blocked.includes(idA))); }
 function renderFriendsAndBlocked() {
@@ -2230,7 +2250,7 @@ if (dmSelect) { const prev = dmSelect.value; dmSelect.innerHTML = ""; const allo
 }
 function getDmThreadKey(a, b) { return [a, b].sort().join("::"); }
 function renderDmChat() { const box = document.getElementById("dmMessagesBox"), peerId = document.getElementById("selectDmRecipient")?.value || "", me = getActiveUser(); if (!box) return; box.innerHTML = ""; if (!me || !peerId) { box.innerHTML = "<p class='text-xs text-slate-500'>Seleciona um amigo.</p>"; return; } if (isBlockedBidirectional(me.id, peerId)) { box.innerHTML = "<p class='text-xs text-[#ff2432]'>Bloqueio ativo.</p>"; return; } const list = (state.dmThreads && state.dmThreads[getDmThreadKey(me.id, peerId)]) || []; if (!list.length) { box.innerHTML = "<p class='text-xs text-slate-500'>Sem mensagens.</p>"; return; } list.forEach((m) => { const d = document.createElement("div"); d.className = "p-2.5 rounded-2xl border backdrop-blur-md " + getBubbleStyleClass(); d.innerHTML = `<div class="flex items-center justify-between font-mono-code text-[10px] text-slate-400 mb-1"><strong class="text-white">${escapeHtml(m.from)}</strong><span>${escapeHtml(m.time)}</span></div><div class="text-xs text-slate-100">${escapeHtml(m.text)}</div>`; box.appendChild(d); }); box.scrollTop = box.scrollHeight; }
-function handleDmMessageSubmit(ev) { ev.preventDefault(); const peerId = document.getElementById("selectDmRecipient")?.value || "", inp = document.getElementById("inputDmMessage"), text = (inp?.value || "").trim(), me = getActiveUser(); if (!me || !peerId || !text) return; if (isBlockedBidirectional(me.id, peerId)) { showToast("Utilizador bloqueado."); return; } const key = getDmThreadKey(me.id, peerId); state.dmThreads = state.dmThreads || {}; state.dmThreads[key] = state.dmThreads[key] || []; const dmSender = `${me.name} (${me.id})`; state.dmThreads[key].push({ from: dmSender, time: new Date().toLocaleTimeString("pt-PT", { hour: "2-digit", minute: "2-digit" }), text, secret: false }); if (inp) inp.value = ""; supaFetch("exorg_dm_messages", "POST", [{ thread_key: key, sender: dmSender, text }], { "Prefer": "return=minimal" }).catch(() => {}); syncAll(); renderDmChat(); }
+function handleDmMessageSubmit(ev) { ev.preventDefault(); const peerId = document.getElementById("selectDmRecipient")?.value || "", inp = document.getElementById("inputDmMessage"), text = (inp?.value || "").trim(), me = getActiveUser(); if (!me || !peerId || !text) return; if (isBlockedBidirectional(me.id, peerId)) { showToast("Utilizador bloqueado."); return; } const key = getDmThreadKey(me.id, peerId); state.dmThreads = state.dmThreads || {}; state.dmThreads[key] = state.dmThreads[key] || []; const dmSender = `${me.name} (${me.id})`; state.dmThreads[key].push({ from: dmSender, time: new Date().toLocaleTimeString("pt-PT", { hour: "2-digit", minute: "2-digit" }), text, secret: false }); if (inp) { inp.value = ""; inp.focus(); } syncAll("local", true); renderDmChat(); supaFetch("exorg_dm_messages", "POST", [{ thread_key: key, sender: dmSender, text }], { "Prefer": "return=minimal" }).then(() => pullSupabaseChatMessages(true)).catch(() => {}); }
 
 const MANUAL_CURRICULUM_DB = {
 "7.ª Classe": {
@@ -3219,7 +3239,7 @@ function renderAll() { renderAureaDashboard(); const me = getActiveUser(), av = 
 document.addEventListener("DOMContentLoaded", () => {
 applyAccentColor(state.accentColor || "#8b5cf6"); applyPanelDecorations(); runShatterSimulation(""); renderStageVisibility(); renderAll();
 if (state.isLoggedIn && getActiveUser()) switchPanel(state.activePanel || "panel-inicio");
-startExamClock(); pullFirestore().catch(() => {}); setInterval(() => { pullFirestore().catch(() => {}); }, 4000);
+startExamClock();
 document.getElementById("btnToggleCreateView")?.addEventListener("click", () => showGateView("create"));
 document.getElementById("btnToggleLoginIdView")?.addEventListener("click", () => showGateView("login"));
 document.getElementById("gatePhotoInput")?.addEventListener("change", (ev) => { const file = ev.target.files && ev.target.files[0]; if (!file) return; compressPhoto140(file, (jpeg) => { pendingPhotoJpeg = jpeg; const prev = document.getElementById("loginAvatarPreview"); if (prev) prev.src = jpeg; }); });
@@ -3437,7 +3457,21 @@ actx.beginPath(); actx.arc(w / 2 + Math.cos(a) * 42, h / 2 + Math.sin(a) * 42, 4
 }
 }
 }
-const lynxAiMainCanvas = document.getElementById("lynxAiMainCanvas"); function animateLoop() { renderShatterLoop(); drawCrowCycle(crowStageCanvas, false); drawCrowCycle(crowFloatCanvas, true); drawCrowCycle(lynxAiMainCanvas, false); drawAiTopicAnim();
+const lynxAiMainCanvas = document.getElementById("lynxAiMainCanvas");
+let animTick = 0;
+function animateLoop() {
+animTick++;
+if (state.isLoggedIn && (animTick % 2 === 0)) {
+if (state.activePanel === "panel-shatter") renderShatterLoop();
+if (state.activePanel === "panel-inicio" && crowStageCanvas) drawCrowCycle(crowStageCanvas, false);
+if (state.activePanel === "panel-ia") {
+if (lynxAiMainCanvas) drawCrowCycle(lynxAiMainCanvas, false);
+drawAiTopicAnim();
+}
+if (crowFloatCanvas && crowFloatCanvas.offsetParent !== null) drawCrowCycle(crowFloatCanvas, true);
+}
+requestAnimationFrame(animateLoop);
+}
 const GOOGLE_SAVED_KEY = "exorg_mt_google_accounts_v1";
 function getSavedGoogleAccounts() {
 try { return JSON.parse(localStorage.getItem(GOOGLE_SAVED_KEY) || "[]"); } catch (_) { return []; }
@@ -3628,8 +3662,7 @@ const redirectTo = window.location.href.split("#")[0];
 window.location.href = `${cleanUrl}/auth/v1/authorize?provider=google&redirect_to=${encodeURIComponent(redirectTo)}`;
 });
 handleSupabaseOAuthCallback();
-setInterval(() => { if (state.isLoggedIn) pullSupabaseChatMessages().catch(() => {}); }, 4000);
-requestAnimationFrame(animateLoop); }
+setInterval(() => { if (state.isLoggedIn && document.visibilityState === "visible") pullSupabaseChatMessages().catch(() => {}); }, 5000);
 requestAnimationFrame(animateLoop);
 });
 })();
