@@ -28,13 +28,16 @@
 --text-muted: #9aa4b8;
 --panel-radius: 20px;
 --panel-gap: 16px;
+--glass-blur: 6px;
+--glass-alpha: 0.64;
+--app-bg-custom: radial-gradient(circle at 14% 12%, rgba(245, 158, 11, 0.14), transparent 36%), radial-gradient(circle at 86% 18%, rgba(56, 189, 248, 0.12), transparent 38%), linear-gradient(160deg, #07080f 0%, #0b0d18 52%, #07080f 100%);
 --panel-border-w: 1px;
 }
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
 html, body {
-background-color: #07080f;
+background: var(--app-bg-custom); background-color: #07080f;
 color: var(--text-main);
 font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 min-height: 100vh;
@@ -68,8 +71,8 @@ box-shadow: 0 0 14px -6px rgba(245, 158, 11, 0.55);
 .ex-panel {
 position: relative;
 background: linear-gradient(155deg, rgba(20, 24, 42, 0.48) 0%, rgba(10, 12, 22, 0.60) 100%);
-backdrop-filter: blur(6px) saturate(120%);
--webkit-backdrop-filter: blur(6px) saturate(120%);
+backdrop-filter: blur(var(--glass-blur, 6px)) saturate(125%);
+-webkit-backdrop-filter: blur(var(--glass-blur, 6px)) saturate(125%);
 border: var(--panel-border-w) solid var(--border-subtle);
 border-radius: var(--panel-radius);
 box-shadow:
@@ -81,8 +84,8 @@ transition: transform 0.16s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 
 body[data-panel-theme="vidro"] .ex-panel {
 background: linear-gradient(155deg, rgba(255, 255, 255, 0.10) 0%, rgba(15, 18, 34, 0.52) 100%);
-backdrop-filter: blur(6px) saturate(120%);
--webkit-backdrop-filter: blur(6px) saturate(120%);
+backdrop-filter: blur(var(--glass-blur, 6px)) saturate(125%);
+-webkit-backdrop-filter: blur(var(--glass-blur, 6px)) saturate(125%);
 border-color: rgba(255, 255, 255, 0.24);
 }
 
@@ -119,8 +122,8 @@ inset 0 1px 0 rgba(255, 255, 255, 0.28),
 .tab-pill {
 display: inline-flex; align-items: center; gap: 6px; padding: 9px 14px; border-radius: 999px;
 background: rgba(20, 24, 42, 0.58);
-backdrop-filter: blur(6px) saturate(120%);
--webkit-backdrop-filter: blur(6px) saturate(120%);
+backdrop-filter: blur(var(--glass-blur, 6px)) saturate(125%);
+-webkit-backdrop-filter: blur(var(--glass-blur, 6px)) saturate(125%);
 color: var(--text-muted); border: 1px solid rgba(255, 255, 255, 0.13);
 box-shadow: inset 0 1px 0 rgba(255,255,255,0.14);
 font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; touch-action: manipulation; transition: all 0.18s ease;
@@ -421,6 +424,41 @@ fill="none" stroke="#e0f2fe" stroke-width="1.6" stroke-linecap="round"/>
 <p class="text-xs text-slate-300/85 mt-0.5">Entra num clique com a tua conta Google — chats, manuais, S.A.G.A. e Φshicsψ ligados em tempo real.</p>
 </div>
 <span id="loginSyncBadge" class="font-mono-code text-[10px] text-emerald-400 shrink-0">Supabase + Rede</span>
+</div>
+
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+<div>
+<label for="heroGoogleClasse" class="block text-[11px] text-amber-200/90 font-semibold mb-1">A tua Classe</label>
+<select id="heroGoogleClasse" class="ex-select">
+<option value="7.ª Classe">7.ª Classe</option>
+<option value="8.ª Classe" selected>8.ª Classe</option>
+<option value="9.ª Classe">9.ª Classe</option>
+<option value="10.ª Classe">10.ª Classe (2.º Ciclo)</option>
+<option value="11.ª Classe">11.ª Classe (2.º Ciclo)</option>
+<option value="12.ª Classe">12.ª Classe (2.º Ciclo)</option>
+<option value="13.ª Classe">13.ª Classe (2.º Ciclo)</option>
+</select>
+</div>
+<div>
+<label for="heroGoogleTurma" class="block text-[11px] text-amber-200/90 font-semibold mb-1">A tua Turma</label>
+<select id="heroGoogleTurma" class="ex-select">
+<option value="Turma A" selected>Turma A</option>
+<option value="Turma B">Turma B</option>
+<option value="Turma C">Turma C</option>
+<option value="Turma D">Turma D</option>
+<option value="Turma Único">Turma Único</option>
+</select>
+</div>
+<div>
+<label for="heroGoogleCurso" class="block text-[11px] text-slate-300 font-semibold mb-1">Curso</label>
+<select id="heroGoogleCurso" class="ex-select">
+<option value="Ensino Geral / 1.º Ciclo">Ensino Geral / 1.º Ciclo</option>
+<option value="Ciências Físicas e Biológicas">Ciências Físicas e Biológicas</option>
+<option value="Ciências Económicas e Jurídicas">Ciências Económicas e Jurídicas</option>
+<option value="Ciências Humanas">Ciências Humanas</option>
+<option value="Informática / Técnico">Informática / Técnico</option>
+</select>
+</div>
 </div>
 
 <button type="button" id="btnQuickGoogleLogin" class="google-hero-btn group">
@@ -748,6 +786,40 @@ ID: <span id="headerUserId" class="font-mono-code text-[#ff2432] font-bold">—<
 <div id="skillTrackerList" class="space-y-2 text-[11px]"></div>
 </div>
 </div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+<div class="lg:col-span-6 ex-panel ex-panel-accent p-4 flex flex-col justify-between space-y-3">
+<div class="flex items-center justify-between gap-2 pb-2 border-b border-white/10">
+<div class="flex items-center gap-2">
+<span class="badge-gold-aurea font-mono-code text-[10px] px-2.5 py-0.5 rounded-full">✝ BÍBLIA CATÓLICA</span>
+<span class="font-mono-code text-[10px] text-amber-200/80">ORAÇÃO DIÁRIA</span>
+</div>
+<span id="catholicVerseDate" class="font-mono-code text-[10px] text-slate-400">Hoje</span>
+</div>
+<div>
+<div id="catholicVerseRef" class="font-aurea font-bold text-sm text-amber-300 mb-1">Sabedoria 7, 7</div>
+<p id="catholicVerseText" class="text-xs sm:text-sm text-slate-100 leading-relaxed italic">«Pedi, e foi-me dada a prudência; implorei, e veio a mim o espírito de sabedoria.»</p>
+<p id="catholicPrayerNote" class="text-[11px] text-slate-300/85 mt-2">Intenção do dia: Senhor Jesus, ilumina a nossa mente nos estudos e guarda a nossa turma na verdade e na caridade. Ámen.</p>
+</div>
+<div class="flex flex-wrap items-center gap-2 pt-1">
+<button type="button" id="btnPrayToday" class="btn-primary text-xs">🙏 Rezar Hoje (+15 XP)</button>
+<button type="button" id="btnNextCatholicVerse" class="btn-secondary text-xs">Outro Versículo Católico</button>
+</div>
+</div>
+
+<div class="lg:col-span-6 ex-panel p-4 flex flex-col justify-between space-y-3">
+<div class="flex items-center justify-between gap-2 pb-2 border-b border-white/10">
+<div class="flex items-center gap-2">
+<span class="font-mono-code text-[10px] px-2.5 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-400/35">🌍 INTERNET LIVE</span>
+<h3 class="font-bold text-sm text-white">Novidades Verdadeiras do Dia</h3>
+</div>
+<button type="button" id="btnRefreshLiveNews" class="btn-secondary py-1 px-2.5 text-[10px]">↻ Atualizar</button>
+</div>
+<div id="dailyRealNewsList" class="space-y-2 max-h-48 overflow-y-auto pr-1 text-xs text-slate-200">
+<p class="text-slate-400">A carregar novidades reais da internet...</p>
+</div>
+</div>
+</div>
+
 <div class="ex-panel p-4">
 <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-white/10">
 <div>
@@ -1040,6 +1112,29 @@ ID: <span id="headerUserId" class="font-mono-code text-[#ff2432] font-bold">—<
 <div id="managerMissionsList" class="scroll-box space-y-2"></div>
 </div>
 </div>
+<div class="ex-panel ex-panel-accent p-4 space-y-3">
+<div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-white/10">
+<div>
+<div class="flex items-center gap-2">
+<span class="badge-gold-aurea font-mono-code text-[10px] px-2.5 py-0.5 rounded-full">🏅 +150 DIPLOMAS ÁUREA</span>
+<span id="diplomasUnlockedBadge" class="font-mono-code text-[10px] text-emerald-300">0 / 155 Conquistados</span>
+</div>
+<h2 class="font-aurea font-bold text-base sm:text-lg text-white mt-1">Diplomas &amp; Missões de Dificuldade Progressiva</h2>
+</div>
+<div class="flex flex-wrap gap-2">
+<select id="selectDiplomaTier" class="ex-select text-xs w-44">
+<option value="ALL">Todos os Níveis (155)</option>
+<option value="Iniciado">1. Iniciado (1–30)</option>
+<option value="Académico">2. Académico (31–60)</option>
+<option value="Cientista">3. Cientista (61–90)</option>
+<option value="Mestre">4. Mestre Áurea (91–120)</option>
+<option value="Grão-Mestre">5. Grão-Mestre (121–155)</option>
+</select>
+<input id="inputDiplomaSearch" type="text" class="ex-input text-xs w-48" placeholder="Filtrar diploma..." />
+</div>
+</div>
+<div id="diplomasGridBox" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 max-h-80 overflow-y-auto pr-1"></div>
+</div>
 </section>
 
 <section id="panel-shatter" class="view-panel">
@@ -1057,6 +1152,13 @@ ID: <span id="headerUserId" class="font-mono-code text-[#ff2432] font-bold">—<
 <div id="shatterSummaryStats" class="font-mono-code text-xs text-slate-300 mb-2.5"></div>
 <canvas id="shatterCanvas" class="stage-canvas"></canvas>
 <div id="shatterJudgeCard" class="mt-3 p-3 rounded-2xl bg-[#050507] border border-white/10 text-xs text-slate-200"></div>
+<div class="mt-3">
+<div class="flex items-center justify-between mb-2">
+<span class="font-mono-code text-[11px] text-amber-300">AGENTES INDEPENDENTES LIGADOS POR AFINIDADE</span>
+<span class="font-mono-code text-[10px] text-slate-400">Opiniões próprias e variadas</span>
+</div>
+<div id="shatterAgentsOpinionsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+</div>
 </div>
 </section>
 
@@ -1147,6 +1249,47 @@ ID: <span id="headerUserId" class="font-mono-code text-[#ff2432] font-bold">—<
 <div class="flex items-center gap-2"><span id="currentAccentHex" class="font-mono-code text-xs px-2.5 py-1 rounded-lg bg-[#050507] border border-white/10 text-[#ff2432]">#e11d2a</span><input id="inputColorPicker" type="color" value="#e11d2a" class="w-10 h-9 rounded-lg bg-transparent border border-white/15 cursor-pointer" /></div>
 </div>
 <div id="palette100Grid" class="palette-grid"></div>
+<div class="mt-4 pt-3 border-t border-white/10 space-y-3">
+<div class="flex items-center justify-between">
+<h3 class="font-bold text-sm text-white">Liquid Glass &amp; Fundo Personalizável</h3>
+<span class="font-mono-code text-[10px] text-cyan-300">VISUAL LIVE</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+<div>
+<label for="selectGlassIntensity" class="block text-[11px] text-slate-400 mb-1">Intensidade Liquid Glass</label>
+<select id="selectGlassIntensity" class="ex-select text-xs">
+<option value="0px">Desligado (Máx. FPS)</option>
+<option value="6px" selected>Leve (6px)</option>
+<option value="10px">Médio (10px)</option>
+<option value="14px">Cristal Forte (14px)</option>
+</select>
+</div>
+<div>
+<label for="selectGlassAlpha" class="block text-[11px] text-slate-400 mb-1">Transparência do Vidro</label>
+<select id="selectGlassAlpha" class="ex-select text-xs">
+<option value="0.45">Muito Transparente (45%)</option>
+<option value="0.64" selected>Equilibrado (64%)</option>
+<option value="0.80">Sólido Suave (80%)</option>
+</select>
+</div>
+<div>
+<label for="selectBgPreset" class="block text-[11px] text-slate-400 mb-1">Tema de Fundo</label>
+<select id="selectBgPreset" class="ex-select text-xs">
+<option value="space">Deep Space (Padrão)</option>
+<option value="obsidiana">Obsidiana Pura</option>
+<option value="abissal">Azul Abissal</option>
+<option value="cosmico">Roxo Cósmico</option>
+<option value="ouro">Ouro Real</option>
+<option value="floresta">Verde Floresta</option>
+</select>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<label for="inputCustomBgColor" class="text-xs text-slate-300">Ou escolhe uma cor de fundo livre:</label>
+<input id="inputCustomBgColor" type="color" value="#07080f" class="w-10 h-8 rounded-lg bg-transparent border border-white/15 cursor-pointer" />
+<button type="button" id="btnResetGlassBg" class="btn-secondary text-xs py-1 px-2.5">Repor Padrão</button>
+</div>
+</div>
 </div>
 <div class="lg:col-span-5 space-y-4">
 <div class="ex-panel p-4">
@@ -1155,6 +1298,31 @@ ID: <span id="headerUserId" class="font-mono-code text-[#ff2432] font-bold">—<
 <img id="settingsAvatarImg" src="" alt="Foto" class="w-14 h-14 rounded-full object-cover border-2 border-[#ff2432]" />
 <div><div id="settingsNameText" class="font-bold text-sm text-white">—</div><div id="settingsIdText" class="font-mono-code text-xs text-[#ff2432]">—</div><div id="settingsTurmaText" class="text-xs text-slate-400">—</div></div>
 </div>
+<div class="grid grid-cols-2 gap-2 mb-3">
+<div>
+<label for="settingsClasseSelect" class="block text-[11px] text-slate-400 mb-1">Minha Classe</label>
+<select id="settingsClasseSelect" class="ex-select text-xs">
+<option value="7.ª Classe">7.ª Classe</option>
+<option value="8.ª Classe">8.ª Classe</option>
+<option value="9.ª Classe">9.ª Classe</option>
+<option value="10.ª Classe">10.ª Classe</option>
+<option value="11.ª Classe">11.ª Classe</option>
+<option value="12.ª Classe">12.ª Classe</option>
+<option value="13.ª Classe">13.ª Classe</option>
+</select>
+</div>
+<div>
+<label for="settingsTurmaSelect" class="block text-[11px] text-slate-400 mb-1">Minha Turma</label>
+<select id="settingsTurmaSelect" class="ex-select text-xs">
+<option value="Turma A">Turma A</option>
+<option value="Turma B">Turma B</option>
+<option value="Turma C">Turma C</option>
+<option value="Turma D">Turma D</option>
+<option value="Turma Único">Turma Único</option>
+</select>
+</div>
+</div>
+<button type="button" id="btnSaveMyClasseTurma" class="btn-primary w-full mb-2.5 text-xs">Guardar Minha Classe &amp; Turma</button>
 <button type="button" id="btnLogoutToGate" class="btn-secondary w-full">Terminar Sessão / Criar Nova Conta</button>
 </div>
 <div class="ex-panel p-4">
@@ -1779,13 +1947,9 @@ const netChannel = ("BroadcastChannel" in window) ? new BroadcastChannel("exorg_
 const CODE_1841 = String.fromCharCode(49,56,52,49), CODE_2012 = String.fromCharCode(50,48,49,50), CODE_2013 = String.fromCharCode(50,48,49,51), MAX_ADM_SESSIONS = 2;
 const ALL_ROOMS = [
 { key: "GENERAL", label: "Chat Geral (Todos os Membros)" },
-{ key: "7.ª Classe|Turma A", label: "Sala 7.ª Classe — Turma A" }, { key: "7.ª Classe|Turma B", label: "Sala 7.ª Classe — Turma B" },
-{ key: "8.ª Classe|Turma A", label: "Sala 8.ª Classe — Turma A" }, { key: "8.ª Classe|Turma B", label: "Sala 8.ª Classe — Turma B" },
-{ key: "9.ª Classe|Turma A", label: "Sala 9.ª Classe — Turma A" }, { key: "9.ª Classe|Turma B", label: "Sala 9.ª Classe — Turma B" },
-{ key: "10.ª Classe|Turma A", label: "Sala 10.ª Classe — Turma A" }, { key: "10.ª Classe|Turma B", label: "Sala 10.ª Classe — Turma B" },
-{ key: "11.ª Classe|Turma A", label: "Sala 11.ª Classe — Turma A" }, { key: "11.ª Classe|Turma B", label: "Sala 11.ª Classe — Turma B" },
-{ key: "12.ª Classe|Turma A", label: "Sala 12.ª Classe — Turma A" }, { key: "12.ª Classe|Turma B", label: "Sala 12.ª Classe — Turma B" },
-{ key: "13.ª Classe|Turma A", label: "Sala 13.ª Classe — Turma A" }, { key: "13.ª Classe|Turma B", label: "Sala 13.ª Classe — Turma B" }
+...["7.ª Classe","8.ª Classe","9.ª Classe","10.ª Classe","11.ª Classe","12.ª Classe","13.ª Classe"].flatMap((c) =>
+["Turma A","Turma B","Turma C","Turma D","Turma Único"].map((t) => ({ key: `${c}|${t}`, label: `Sala ${c} — ${t}` }))
+)
 ];
 const DEFAULT_WIDGETS = [
 { id: "w-status", title: "Credencial & Estado da Conta", pinned: true },
@@ -2749,26 +2913,120 @@ mList.forEach((m) => { const row = document.createElement("div"); row.className 
 }
 
 const shatterCanvas = document.getElementById("shatterCanvas"), shatterCtx = shatterCanvas ? shatterCanvas.getContext("2d") : null;
-let shatterNodes = [], shRotX = 0.24, shRotY = 0.38, shDragging = false, shPointer = { x: 0, y: 0 };
+let shatterNodes = [], shatterLinks = [], shRotX = 0.24, shRotY = 0.38, shDragging = false, shPointer = { x: 0, y: 0 }, shBurst = 0;
+const SHATTER_AGENTS = [
+{ name: "Dr. Sófocles", role: "Estrategista", domain: "estrategia", color: "#22c55e" },
+{ name: "Eng. Beatriz", role: "Arquitetura & Execução", domain: "execucao", color: "#38bdf8" },
+{ name: "Prof. Tomás", role: "Rigor Académico", domain: "ciencia", color: "#eab308" },
+{ name: "Analista Clara", role: "Risco & Viabilidade", domain: "risco", color: "#f97316" },
+{ name: "Física Helena", role: "Lógica & Modelos", domain: "ciencia", color: "#38bdf8" },
+{ name: "Mentor Gabriel", role: "Ética & Propósito", domain: "humano", color: "#a855f7" },
+{ name: "Economista Sofia", role: "Recursos & Valor", domain: "estrategia", color: "#22c55e" },
+{ name: "Observador André", role: "Fator Humano", domain: "humano", color: "#a855f7" },
+{ name: "Crítico Lucas", role: "Pontos Cegos", domain: "risco", color: "#ef4444" }
+];
+function buildSmartOpinion(agent, idea) {
+const clean = (idea || "este plano").trim();
+const low = clean.toLowerCase();
+const isTech = /(app|site|código|ia|sistema|tech|jogo|software|rede|supabase)/i.test(low);
+const isStudy = /(estudo|escola|prova|exame|nota|classe|livro|matéria|física|matemática)/i.test(low);
+const isMoney = /(dinheiro|venda|negócio|lucro|empresa|camisa|preço|kz)/i.test(low);
+const isFaith = /(deus|oração|igreja|fé|bíblia|crist|católic)/i.test(low);
+const ctx = isTech ? "na parte técnica" : isStudy ? "no rendimento escolar" : isMoney ? "na sustentabilidade financeira" : isFaith ? "na vivência espiritual" : "na prática do dia a dia";
+const angles = {
+estrategia: [
+`Se focares primeiro num objetivo pequeno e mensurável ${ctx}, "${clean}" ganha tração real antes de crescer demais.`,
+`O ponto forte de "${clean}" é a clareza do alvo; falta só definir o primeiro marco de 7 dias para sair do papel.`
+],
+execucao: [
+`Tecnicamente é viável ${ctx}, desde que dividas "${clean}" em etapas curtas e testes cada bloco antes de avançar.`,
+`Para não travar na execução de "${clean}", automatiza o repetitivo e valida com 3 colegas reais logo no início.`
+],
+ciencia: [
+`Analisando "${clean}" com método: observa os dados reais primeiro, mede o resultado e ajusta a hipótese sem pressa.`,
+`Há base lógica sólida ${ctx}, mas precisa de métricas concretas para saber o que realmente funcionou.`
+],
+risco: [
+`O maior perigo em "${clean}" é tentar abraçar tudo de uma vez; protege o essencial e evita depender de um único ponto de falha.`,
+`Cuidado com a empolgação inicial ${ctx}: prevê o plano B caso falte tempo, rede ou apoio no momento crítico.`
+],
+humano: [
+`O sucesso de "${clean}" depende de pessoas alinhadas e confiança mútua — comunica com transparência desde o primeiro passo.`,
+`Mantém o equilíbrio entre disciplina e descanso ${ctx}; uma equipa motivada leva "${clean}" muito mais longe.`
+]
+};
+const pool = angles[agent.domain] || angles.estrategia;
+const idx = (clean.length + agent.name.length) % pool.length;
+return pool[idx];
+}
 function runShatterSimulation(rawIdea) {
-const text = (rawIdea || "").trim(), banner = document.getElementById("shatterCriticalBanner"), stats = document.getElementById("shatterSummaryStats"), judgeCard = document.getElementById("shatterJudgeCard"), critical = text.toLowerCase().includes("eu quero morrer");
-const agreePct = critical ? 0 : Math.floor(14 + Math.random() * 68), disagreePct = critical ? 97 : Math.floor(10 + Math.random() * 20), neutralPct = Math.max(0, 100 - agreePct - disagreePct);
+const text = (rawIdea || "").trim(), banner = document.getElementById("shatterCriticalBanner"), stats = document.getElementById("shatterSummaryStats"), judgeCard = document.getElementById("shatterJudgeCard"), agentsGrid = document.getElementById("shatterAgentsOpinionsGrid");
+const critical = text.toLowerCase().includes("eu quero morrer");
+const agreePct = critical ? 0 : Math.floor(28 + Math.random() * 54), disagreePct = critical ? 97 : Math.floor(8 + Math.random() * 22), neutralPct = Math.max(0, 100 - agreePct - disagreePct);
 if (banner) banner.innerHTML = critical ? `<div class="p-3 rounded-xl bg-red-950/75 border border-[#ff2432] text-xs text-red-200 font-bold">ERRO CRÍTICO DO SISTEMA.</div>` : "";
-shatterNodes = []; const greenNodes = [];
-for (let i = 0; i < 360; i++) { const theta = Math.random() * Math.PI * 2, phi = Math.acos(2 * Math.random() - 1), radius = 84 + (Math.random() - 0.5) * 26; const roll = Math.random() * 100, stance = roll < agreePct ? "agree" : roll < agreePct + disagreePct ? "disagree" : "neutral"; const node = { x: radius * Math.sin(phi) * Math.cos(theta), y: radius * Math.cos(phi), z: radius * Math.sin(phi) * Math.sin(theta), stance, links: [] }; shatterNodes.push(node); if (stance === "agree") greenNodes.push(node); }
-for (let i = 0; i < greenNodes.length; i++) for (let j = i + 1; j < greenNodes.length; j++) if (Math.hypot(greenNodes[i].x - greenNodes[j].x, greenNodes[i].y - greenNodes[j].y, greenNodes[i].z - greenNodes[j].z) < 42 && greenNodes[i].links.length < 3) greenNodes[i].links.push(greenNodes[j]);
-if (stats) stats.textContent = `Concordam: ${agreePct}% | Discordam: ${disagreePct}% | Neutros: ${neutralPct}%`;
-if (judgeCard) judgeCard.innerHTML = `<strong class="text-white">Juiz Varredor:</strong> "${escapeHtml(text || "Ideia")}" — ${agreePct}% concordância.`;
+shatterNodes = []; shatterLinks = []; shBurst = 1.0;
+const domains = ["estrategia", "execucao", "ciencia", "risco", "humano"];
+const domainColors = { estrategia: "#22c55e", execucao: "#38bdf8", ciencia: "#eab308", risco: "#ef4444", humano: "#a855f7" };
+for (let i = 0; i < 240; i++) {
+const theta = Math.random() * Math.PI * 2, phi = Math.acos(2 * Math.random() - 1), radius = 78 + (Math.random() - 0.5) * 32;
+const dom = domains[i % domains.length];
+const roll = Math.random() * 100, stance = roll < agreePct ? "agree" : roll < agreePct + disagreePct ? "disagree" : "neutral";
+const bx = radius * Math.sin(phi) * Math.cos(theta), by = radius * Math.cos(phi), bz = radius * Math.sin(phi) * Math.sin(theta);
+shatterNodes.push({ x: bx, y: by, z: bz, bx, by, bz, dom, stance, color: domainColors[dom] });
+}
+for (let i = 0; i < shatterNodes.length; i++) {
+let count = 0;
+for (let j = i + 1; j < shatterNodes.length && count < 2; j++) {
+if (shatterNodes[i].dom === shatterNodes[j].dom) {
+const d = Math.hypot(shatterNodes[i].bx - shatterNodes[j].bx, shatterNodes[i].by - shatterNodes[j].by, shatterNodes[i].bz - shatterNodes[j].bz);
+if (d < 52) { shatterLinks.push([shatterNodes[i], shatterNodes[j]]); count++; }
+}
+}
+}
+if (stats) stats.textContent = `Consenso: ${agreePct}% | Divergência: ${disagreePct}% | Ponderação: ${neutralPct}% • ${shatterLinks.length} ligações por afinidade`;
+if (judgeCard) judgeCard.innerHTML = `<strong class="text-amber-300">Síntese SHATTER 3D:</strong> "${escapeHtml(text || "Nova Ideia Áurea")}" — Os nós semelhantes ligaram-se em ${shatterLinks.length} filamentos ativos (${agreePct}% convergência).`;
+if (agentsGrid) {
+agentsGrid.innerHTML = "";
+SHATTER_AGENTS.forEach((ag) => {
+const c = document.createElement("div");
+c.className = "p-3 rounded-2xl bg-[#070912]/90 border border-white/10 space-y-1";
+c.innerHTML = `<div class="flex items-center justify-between gap-2"><strong class="text-xs text-white">${escapeHtml(ag.name)}</strong><span class="font-mono-code text-[9px] px-2 py-0.5 rounded-full border border-white/15" style="color:${ag.color}">${escapeHtml(ag.role)}</span></div><p class="text-[11px] text-slate-300 leading-relaxed">${escapeHtml(buildSmartOpinion(ag, text || "Projeto Áurea"))}</p>`;
+agentsGrid.appendChild(c);
+});
+}
 }
 function renderShatterLoop() {
 if (!shatterCtx || !shatterCanvas || !state.isLoggedIn) return;
-const w = shatterCanvas.width, h = shatterCanvas.height; shatterCtx.clearRect(0, 0, w, h);
-if (!shDragging) { shRotY += 0.006; shRotX += 0.002; }
-const cx = w / 2, cy = h / 2, fov = 260;
-function project(p) { const cy1 = Math.cos(shRotY), sy1 = Math.sin(shRotY), x1 = p.x * cy1 - p.z * sy1, z1 = p.z * cy1 + p.x * sy1, cx1 = Math.cos(shRotX), sx1 = Math.sin(shRotX), y2 = p.y * cx1 - z1 * sx1, z2 = z1 * cx1 + p.y * sx1, sc = fov / (fov + z2 + 150); return { sx: cx + x1 * sc, sy: cy + y2 * sc, sc }; }
-shatterNodes.forEach((p) => { const pr = project(p); shatterCtx.fillStyle = p.stance === "agree" ? "#22c55e" : p.stance === "disagree" ? (state.accentColor || "#ff2432") : "#94a3b8"; shatterCtx.beginPath(); shatterCtx.arc(pr.sx, pr.sy, Math.max(1.5, 3.1 * pr.sc), 0, Math.PI * 2); shatterCtx.fill(); });
+const w = shatterCanvas.width, h = shatterCanvas.height;
+shatterCtx.clearRect(0, 0, w, h);
+if (!shDragging) { shRotY += 0.008; shRotX += 0.0025; }
+if (shBurst > 0.005) shBurst *= 0.9; else shBurst = 0;
+const expScale = 1 + shBurst * 0.65;
+const cx = w / 2, cy = h / 2, fov = 270;
+const cy1 = Math.cos(shRotY), sy1 = Math.sin(shRotY), cx1 = Math.cos(shRotX), sx1 = Math.sin(shRotX);
+const proj = shatterNodes.map((p) => {
+const px = p.bx * expScale, py = p.by * expScale, pz = p.bz * expScale;
+const x1 = px * cy1 - pz * sy1, z1 = pz * cy1 + px * sy1;
+const y2 = py * cx1 - z1 * sx1, z2 = z1 * cx1 + py * sx1;
+const sc = fov / (fov + z2 + 165);
+return { sx: cx + x1 * sc, sy: cy + y2 * sc, sc, z: z2, node: p };
+});
+const map = new Map();
+for (let i = 0; i < proj.length; i++) map.set(proj[i].node, proj[i]);
+shatterCtx.lineWidth = 0.85;
+for (let i = 0; i < shatterLinks.length; i++) {
+const a = map.get(shatterLinks[i][0]), b = map.get(shatterLinks[i][1]);
+if (!a || !b) continue;
+shatterCtx.strokeStyle = shatterLinks[i][0].color + "55";
+shatterCtx.beginPath(); shatterCtx.moveTo(a.sx, a.sy); shatterCtx.lineTo(b.sx, b.sy); shatterCtx.stroke();
 }
-
+proj.sort((a, b) => b.z - a.z);
+for (let i = 0; i < proj.length; i++) {
+const pr = proj[i], r = Math.max(1.6, 3.4 * pr.sc);
+shatterCtx.fillStyle = pr.node.color;
+shatterCtx.beginPath(); shatterCtx.arc(pr.sx, pr.sy, r, 0, Math.PI * 2); shatterCtx.fill();
+}
+}
 const crowStageCanvas = document.getElementById("crowStageCanvas"), crowFloatCanvas = document.getElementById("crowFloatCanvas");
 let crowYaw = 0.0, crowPitch = 0.0, crowDragging = false, crowPointer = { x: 0, y: 0 };
 if (crowStageCanvas) {
@@ -3237,7 +3495,10 @@ return `<div><div class="flex justify-between mb-0.5"><span class="text-slate-20
 function renderAll() { renderAureaDashboard(); const me = getActiveUser(), av = me?.avatar || defaultAvatar(state.accentColor); const hAv = document.getElementById("headerAvatar"), sAv = document.getElementById("settingsAvatarImg"); if (hAv) hAv.src = av; if (sAv) sAv.src = av; if (me) { const hName = document.getElementById("headerUserName"), hId = document.getElementById("headerUserId"), hTurma = document.getElementById("headerTurmaPill"); if (hName) hName.textContent = me.name; if (hId) hId.textContent = me.id; if (hTurma) hTurma.textContent = `${me.classe} • ${me.turma}`; } applyPanelDecorations(); renderPalette100(); renderHomeWidgets(); renderGroupChat(); renderFriendsAndBlocked(); renderDmChat(); renderAiConversation(); renderFinanceAndManager(); renderExamArea(); renderMailboxAndComplaints(); renderAdmPanel(); drawAccessQrCode(); }
 
 document.addEventListener("DOMContentLoaded", () => {
-applyAccentColor(state.accentColor || "#8b5cf6", true); applyPanelDecorations(); renderStageVisibility(); renderAll();
+applyAccentColor(state.accentColor || "#8b5cf6", true); applyPanelDecorations();
+const sc = document.getElementById("settingsClasseSelect"), st = document.getElementById("settingsTurmaSelect");
+if (sc && me?.classe) sc.value = me.classe;
+if (st && me?.turma) st.value = me.turma; renderStageVisibility(); renderAll();
 if (state.isLoggedIn && getActiveUser()) switchPanel(state.activePanel || "panel-inicio");
 startExamClock();
 document.getElementById("btnToggleCreateView")?.addEventListener("click", () => showGateView("create"));
@@ -3573,9 +3834,23 @@ renderAll();
 switchPanel("panel-inicio");
 showToast(`Sessão Google iniciada: ${user.name} (${user.id})`);
 }
+const PENDING_GOOGLE_PROFILE_KEY = "exorg_mt_pending_google_profile_v1";
+function savePendingGoogleSelection() {
+const sel = {
+classe: document.getElementById("heroGoogleClasse")?.value || "8.ª Classe",
+turma: document.getElementById("heroGoogleTurma")?.value || "Turma A",
+curso: document.getElementById("heroGoogleCurso")?.value || "Ensino Geral / 1.º Ciclo"
+};
+try { localStorage.setItem(PENDING_GOOGLE_PROFILE_KEY, JSON.stringify(sel)); } catch (_) {}
+return sel;
+}
+function getPendingGoogleSelection() {
+try { return JSON.parse(localStorage.getItem(PENDING_GOOGLE_PROFILE_KEY) || "null"); } catch (_) { return null; }
+}
 function launchSupabaseGoogleOAuth() {
 const cfg = getSupabaseCfg();
 if (!cfg.url || !cfg.key) return false;
+savePendingGoogleSelection();
 const cleanUrl = cfg.url.replace(/\/+$/, "");
 const redirectTo = window.location.href.split("#")[0].split("?")[0];
 window.location.href = `${cleanUrl}/auth/v1/authorize?provider=google&redirect_to=${encodeURIComponent(redirectTo)}`;
@@ -3608,7 +3883,13 @@ const name = gUser.user_metadata?.full_name || gUser.user_metadata?.name || "";
 const avatar = gUser.user_metadata?.avatar_url || gUser.user_metadata?.picture || "";
 if (email) {
 history.replaceState(null, "", window.location.pathname + window.location.search);
-await completeGoogleLogin({ email, name, avatar, googleSub: gUser.id || "" });
+const pendingSel = getPendingGoogleSelection() || {};
+await completeGoogleLogin({
+email, name, avatar, googleSub: gUser.id || "",
+classe: pendingSel.classe || "8.ª Classe",
+turma: pendingSel.turma || "Turma A",
+curso: pendingSel.curso || "Ensino Geral / 1.º Ciclo"
+});
 }
 }
 } catch (_) {}
@@ -3632,6 +3913,20 @@ w.classList.toggle("hidden", !show);
 document.getElementById("btnToggleBackupId")?.addEventListener("click", () => toggleBackupIdGate());
 document.getElementById("btnOpenBackupFromHero")?.addEventListener("click", () => toggleBackupIdGate(true));
 
+document.getElementById("btnSaveMyClasseTurma")?.addEventListener("click", () => {
+const me = getActiveUser();
+if (!me) return;
+const newClasse = document.getElementById("settingsClasseSelect")?.value || me.classe;
+const newTurma = document.getElementById("settingsTurmaSelect")?.value || me.turma;
+me.classe = newClasse;
+me.turma = newTurma;
+const reg = (state.idRegistry || []).find((r) => r.id === me.id);
+if (reg) { reg.classe = newClasse; reg.turma = newTurma; }
+state.selectedChatRoom = `${newClasse}|${newTurma}`;
+syncAll();
+renderAll();
+showToast(`Atualizado: ${newClasse} • ${newTurma}`);
+});
 document.getElementById("btnQuickGoogleLogin")?.addEventListener("click", handleQuickGoogleTrigger);
 document.getElementById("btnQuickGoogleLoginAlt")?.addEventListener("click", handleQuickGoogleTrigger);
 const redirEl = document.getElementById("supabaseOAuthRedirectUrl");
@@ -3661,6 +3956,157 @@ const cleanUrl = cfg.url.replace(/\/+$/, "");
 const redirectTo = window.location.href.split("#")[0];
 window.location.href = `${cleanUrl}/auth/v1/authorize?provider=google&redirect_to=${encodeURIComponent(redirectTo)}`;
 });
+
+const CATHOLIC_VERSES = [
+{ ref: "Sabedoria 7, 7", text: "«Pedi, e foi-me dada a prudência; implorei, e veio a mim o espírito de sabedoria.»", note: "Senhor, dá-nos sabedoria e discernimento nos estudos de hoje. Ámen." },
+{ ref: "Eclesiástico (Ben Sirá) 2, 1", text: "«Meu filho, se te apresentas para servir o Senhor, prepara a tua alma para a provação.»", note: "Pedimos firmeza e paciência cristã perante cada desafio escolar. Ámen." },
+{ ref: "São Mateus 5, 16", text: "«Brilhe assim a vossa luz diante dos homens, para que vejam as vossas boas obras e glorifiquem o vosso Pai que está nos céus.»", note: "Que o nosso estudo e amizade sejam testemunho de luz e verdade. Ámen." },
+{ ref: "Salmos 22 (23), 1", text: "«O Senhor é o meu pastor: nada me faltará.»", note: "Confiamos o nosso dia e as nossas famílias à providência de Deus. Ámen." },
+{ ref: "Tobias 4, 15", text: "«O que não gostas que te façam, não o faças a ninguém.»", note: "Ajuda-nos a praticar a caridade e o respeito em todas as turmas. Ámen." },
+{ ref: "São João 14, 6", text: "«Eu sou o Caminho, a Verdade e a Vida. Ninguém vai ao Pai senão por Mim.»", note: "Senhor Jesus, guia cada passo da nossa juventude na Tua Verdade. Ámen." },
+{ ref: "Filipenses 4, 13", text: "«Tudo posso n'Aquele que me conforta.»", note: "Com a graça de Cristo, enfrentamos com coragem as provas e metas. Ámen." },
+{ ref: "Provérbios 1, 7", text: "«O temor do Senhor é o princípio da sabedoria; os insensatos desprezam a sabedoria e a instrução.»", note: "Ensina-nos a amar o conhecimento com humildade e temor de Deus. Ámen." },
+{ ref: "São Lucas 1, 37", text: "«Porque a Deus nada é impossível.»", note: "Nossa Senhora, rogai por nós e fortalecei a nossa fé todos os dias. Ámen." },
+{ ref: "1 Macabeus 3, 19", text: "«A vitória na guerra não depende do grande número do exército, mas do Céu vem a força.»", note: "Que a força que vem de Deus sustente a nossa união e perseverança. Ámen." },
+{ ref: "São Tiago 1, 5", text: "«Se algum de vós tem falta de sabedoria, peça-a a Deus, que a todos dá generosamente, sem recriminar, e ser-lhe-á dada.»", note: "Pedimos humildemente inteligência e memória fiel para aprender. Ámen." },
+{ ref: "Romanos 12, 2", text: "«Não vos conformeis com este mundo, mas transformai-vos pela renovação da vossa mente.»", note: "Renova os nossos pensamentos para buscarmos sempre o bem e a verdade. Ámen." }
+];
+let catholicVerseIdx = Math.floor((Date.now() / 86400000)) % CATHOLIC_VERSES.length;
+function renderCatholicDailyVerse() {
+const v = CATHOLIC_VERSES[catholicVerseIdx % CATHOLIC_VERSES.length];
+const rEl = document.getElementById("catholicVerseRef"), tEl = document.getElementById("catholicVerseText"), nEl = document.getElementById("catholicPrayerNote"), dEl = document.getElementById("catholicVerseDate");
+if (rEl) rEl.textContent = v.ref;
+if (tEl) tEl.textContent = v.text;
+if (nEl) nEl.textContent = "Intenção do dia: " + v.note;
+if (dEl) dEl.textContent = new Date().toLocaleDateString("pt-PT");
+}
+renderCatholicDailyVerse();
+document.getElementById("btnNextCatholicVerse")?.addEventListener("click", () => { catholicVerseIdx = (catholicVerseIdx + 1) % CATHOLIC_VERSES.length; renderCatholicDailyVerse(); });
+document.getElementById("btnPrayToday")?.addEventListener("click", () => {
+const me = getActiveUser(); if (!me) return;
+const todayKey = new Date().toISOString().slice(0, 10);
+if (state.lastPrayerDate === todayKey) { showToast("Oração de hoje já registada! Continua firme na fé."); return; }
+state.lastPrayerDate = todayKey;
+me.xp = (me.xp || 0) + 15;
+syncAll(); renderAll();
+showToast("Oração diária registada (+15 XP). Deus te abençoe!");
+});
+
+async function fetchDailyRealNews() {
+const box = document.getElementById("dailyRealNewsList");
+if (!box) return;
+box.innerHTML = '<p class="text-cyan-300 font-mono-code text-[11px]">A consultar novidades reais da internet...</p>';
+try {
+const now = new Date();
+const mm = String(now.getMonth() + 1).padStart(2, "0");
+const dd = String(now.getDate()).padStart(2, "0");
+const res = await fetch(`https://pt.wikipedia.org/api/rest_v1/feed/onthisday/events/${mm}/${dd}`);
+if (!res.ok) throw new Error("HTTP " + res.status);
+const data = await res.json();
+const events = (data.events || []).slice(0, 6);
+if (!events.length) throw new Error("Sem eventos");
+box.innerHTML = "";
+events.forEach((ev) => {
+const row = document.createElement("div");
+row.className = "p-2.5 rounded-xl bg-black/35 border border-white/10";
+const pageUrl = ev.pages?.[0]?.content_urls?.desktop?.page || "https://pt.wikipedia.org";
+row.innerHTML = `<div class="flex items-center justify-between gap-2 mb-0.5"><span class="font-mono-code text-[10px] text-cyan-300 font-bold">${escapeHtml(String(ev.year || "Hoje"))}</span><a href="${escapeHtml(pageUrl)}" target="_blank" rel="noopener" class="font-mono-code text-[10px] text-amber-300 underline">Ler fonte ↗</a></div><div class="text-[11px] text-slate-200 leading-snug">${escapeHtml(ev.text || "")}</div>`;
+box.appendChild(row);
+});
+} catch (_) {
+box.innerHTML = '<div class="p-2.5 rounded-xl bg-black/35 border border-amber-400/30 text-[11px] text-amber-200">Sem ligação à internet neste momento para o feed ao vivo. Clica em ↻ Atualizar quando estiveres online.</div>';
+}
+}
+document.getElementById("btnRefreshLiveNews")?.addEventListener("click", fetchDailyRealNews);
+fetchDailyRealNews();
+
+const DIPLOMAS_155 = (() => {
+const tiers = [
+{ name: "Iniciado", min: 1, max: 30, xp: 20, color: "#38bdf8" },
+{ name: "Académico", min: 31, max: 60, xp: 40, color: "#22c55e" },
+{ name: "Cientista", min: 61, max: 90, xp: 75, color: "#a855f7" },
+{ name: "Mestre", min: 91, max: 120, xp: 120, color: "#f59e0b" },
+{ name: "Grão-Mestre", min: 121, max: 155, xp: 250, color: "#ef4444" }
+];
+const domains = ["Leitura de Manuais", "S.A.G.A. Exames", "Física & Φshicsψ", "Comunidade & Chats", "Oração & Disciplina", "Manager Pro", "SHATTER 3D"];
+const list = [];
+for (let i = 1; i <= 155; i++) {
+const tier = tiers.find((t) => i >= t.min && i <= t.max) || tiers[0];
+const dom = domains[(i - 1) % domains.length];
+const targetVal = Math.max(1, Math.ceil((i - tier.min + 1) * (tier.min > 60 ? 2 : 1)));
+list.push({
+id: `DIP-${String(i).padStart(3, "0")}`,
+num: i,
+tier: tier.name,
+color: tier.color,
+xp: tier.xp,
+title: `${tier.name} #${i} — ${dom}`,
+mission: `Completar ${targetVal} desafio(s) progressivo(s) de ${dom} (Nível ${tier.name})`
+});
+}
+return list;
+})();
+function render155Diplomas() {
+const box = document.getElementById("diplomasGridBox"), badge = document.getElementById("diplomasUnlockedBadge");
+if (!box) return;
+const tierFilter = document.getElementById("selectDiplomaTier")?.value || "ALL";
+const q = (document.getElementById("inputDiplomaSearch")?.value || "").trim().toLowerCase();
+state.unlockedDiplomas = Array.isArray(state.unlockedDiplomas) ? state.unlockedDiplomas : [];
+if (badge) badge.textContent = `${state.unlockedDiplomas.length} / 155 Conquistados`;
+const filtered = DIPLOMAS_155.filter((d) => (tierFilter === "ALL" || d.tier === tierFilter) && (!q || d.title.toLowerCase().includes(q) || d.mission.toLowerCase().includes(q)));
+box.innerHTML = "";
+filtered.forEach((d) => {
+const unlocked = state.unlockedDiplomas.includes(d.id);
+const card = document.createElement("div");
+card.className = "p-3 rounded-2xl border transition " + (unlocked ? "bg-emerald-500/10 border-emerald-400/45" : "bg-black/35 border-white/10");
+card.innerHTML = `<div class="flex items-center justify-between gap-2 mb-1"><span class="font-mono-code text-[10px] font-bold" style="color:${d.color}">${escapeHtml(d.id)} • ${escapeHtml(d.tier)}</span><span class="font-mono-code text-[10px] text-amber-300">+${d.xp} XP</span></div><div class="font-bold text-xs text-white mb-1">${escapeHtml(d.title)}</div><p class="text-[11px] text-slate-400 mb-2">${escapeHtml(d.mission)}</p>`;
+const btn = document.createElement("button");
+btn.type = "button";
+btn.className = unlocked ? "btn-secondary w-full py-1 text-[10px] text-emerald-300" : "btn-primary w-full py-1 text-[10px]";
+btn.textContent = unlocked ? "✓ Diploma Conquistado" : "Concluir Missão";
+btn.addEventListener("click", () => {
+if (unlocked) return;
+const me = getActiveUser();
+state.unlockedDiplomas.push(d.id);
+if (me) me.xp = (me.xp || 0) + d.xp;
+syncAll(); renderAll(); render155Diplomas();
+showToast(`Diploma ${d.id} conquistado (+${d.xp} XP)!`);
+});
+card.appendChild(btn);
+box.appendChild(card);
+});
+}
+document.getElementById("selectDiplomaTier")?.addEventListener("change", render155Diplomas);
+document.getElementById("inputDiplomaSearch")?.addEventListener("input", render155Diplomas);
+render155Diplomas();
+
+const BG_PRESETS = {
+space: "radial-gradient(circle at 14% 12%, rgba(245, 158, 11, 0.14), transparent 36%), radial-gradient(circle at 86% 18%, rgba(56, 189, 248, 0.12), transparent 38%), linear-gradient(160deg, #07080f 0%, #0b0d18 52%, #07080f 100%)",
+obsidiana: "linear-gradient(160deg, #030407 0%, #090b12 100%)",
+abissal: "radial-gradient(circle at 20% 15%, rgba(37, 99, 235, 0.25), transparent 45%), linear-gradient(160deg, #040b18 0%, #07152c 100%)",
+cosmico: "radial-gradient(circle at 75% 20%, rgba(168, 85, 247, 0.24), transparent 45%), linear-gradient(160deg, #0d0618 0%, #170a2b 100%)",
+ouro: "radial-gradient(circle at 30% 15%, rgba(245, 158, 11, 0.22), transparent 45%), linear-gradient(160deg, #100b04 0%, #1b1306 100%)",
+floresta: "radial-gradient(circle at 25% 15%, rgba(16, 185, 129, 0.2), transparent 45%), linear-gradient(160deg, #04110c 0%, #081c14 100%)"
+};
+function applyGlassAndBgPrefs(save = false) {
+const gp = state.glassPrefs || { blur: "6px", alpha: "0.64", bg: "space", customColor: "" };
+document.documentElement.style.setProperty("--glass-blur", gp.blur || "6px");
+document.documentElement.style.setProperty("--glass-alpha", gp.alpha || "0.64");
+const bgCss = gp.customColor ? `radial-gradient(circle at 15% 15%, rgba(255,255,255,0.06), transparent 40%), ${gp.customColor}` : (BG_PRESETS[gp.bg] || BG_PRESETS.space);
+document.documentElement.style.setProperty("--app-bg-custom", bgCss);
+const sBlur = document.getElementById("selectGlassIntensity"), sAlpha = document.getElementById("selectGlassAlpha"), sBg = document.getElementById("selectBgPreset");
+if (sBlur) sBlur.value = gp.blur || "6px";
+if (sAlpha) sAlpha.value = gp.alpha || "0.64";
+if (sBg && gp.bg) sBg.value = gp.bg;
+if (save) syncAll();
+}
+document.getElementById("selectGlassIntensity")?.addEventListener("change", (e) => { state.glassPrefs = Object.assign({}, state.glassPrefs || {}, { blur: e.target.value }); applyGlassAndBgPrefs(true); });
+document.getElementById("selectGlassAlpha")?.addEventListener("change", (e) => { state.glassPrefs = Object.assign({}, state.glassPrefs || {}, { alpha: e.target.value }); applyGlassAndBgPrefs(true); });
+document.getElementById("selectBgPreset")?.addEventListener("change", (e) => { state.glassPrefs = Object.assign({}, state.glassPrefs || {}, { bg: e.target.value, customColor: "" }); applyGlassAndBgPrefs(true); });
+document.getElementById("inputCustomBgColor")?.addEventListener("input", (e) => { state.glassPrefs = Object.assign({}, state.glassPrefs || {}, { customColor: e.target.value }); applyGlassAndBgPrefs(true); });
+document.getElementById("btnResetGlassBg")?.addEventListener("click", () => { state.glassPrefs = { blur: "6px", alpha: "0.64", bg: "space", customColor: "" }; applyGlassAndBgPrefs(true); showToast("Liquid Glass e fundo repostos."); });
+applyGlassAndBgPrefs(false);
+
 handleSupabaseOAuthCallback();
 setInterval(() => { if (state.isLoggedIn && document.visibilityState === "visible") pullSupabaseChatMessages().catch(() => {}); }, 5000);
 requestAnimationFrame(animateLoop);
