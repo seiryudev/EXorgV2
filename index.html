@@ -693,12 +693,12 @@
 
       <div class="ex-panel p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
-          <div class="font-bold text-xs text-white">Acesso Administrativo Privado</div>
-          <div id="gateAdmFeedback" class="text-[11px] text-slate-400">Validação direta num só passo</div>
+          <div class="font-bold text-xs text-white">Acesso Direto da Equipa (ADM • Moderador • Debugger)</div>
+          <div id="gateAdmFeedback" class="text-[11px] text-slate-400">Entra direto com o teu código de ADM, Moderador ou Debugger (4 dígitos)</div>
         </div>
         <div class="flex gap-2 w-full sm:w-auto">
-          <input id="gateAdmCodeInput" type="password" class="ex-input sm:w-44" placeholder="Código ADM..." autocomplete="off" />
-          <button type="button" id="btnGateEnterAdm" class="btn-primary shrink-0">Entrar ADM</button>
+          <input id="gateAdmCodeInput" type="password" class="ex-input sm:w-52" placeholder="Código ADM / Moderador / Debugger..." autocomplete="off" />
+          <button type="button" id="btnGateEnterAdm" class="btn-primary shrink-0">Entrar com Código</button>
         </div>
       </div>
       </div>
@@ -1539,6 +1539,75 @@
             <button type="button" id="btnCloseAdmTop" class="btn-secondary">Ocultar / Fechar Aba ADM</button>
           </div>
         </div>
+        <div id="admBlockRoles" class="space-y-3 p-3.5 rounded-2xl bg-[#07080f]/80 border border-cyan-400/35">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="font-aurea font-bold text-sm text-cyan-300">👑 Gestão &amp; Distribuição de Funções da Equipa (ADM)</h3>
+              <p class="text-xs text-slate-400">Visualiza todos os utilizadores registados e atribui ou altera funções (Aluno, Moderador, Debugger, ADM) em tempo real</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5 font-mono-code text-[10px]">
+              <span class="px-2 py-1 rounded-lg bg-white/5 border border-white/10 text-white">Total: <strong id="admRoleCountTotal">0</strong></span>
+              <span class="px-2 py-1 rounded-lg bg-amber-500/15 border border-amber-400/35 text-amber-300">Moderadores: <strong id="admRoleCountMod">0</strong></span>
+              <span class="px-2 py-1 rounded-lg bg-cyan-500/15 border border-cyan-400/35 text-cyan-300">Debuggers: <strong id="admRoleCountDbg">0</strong></span>
+              <span class="px-2 py-1 rounded-lg bg-emerald-500/15 border border-emerald-400/35 text-emerald-300">Alunos: <strong id="admRoleCountStu">0</strong></span>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2">
+            <div class="lg:col-span-2">
+              <label class="block text-[11px] text-slate-400 mb-1">Utilizador Registado</label>
+              <select id="admAssignUserSelect" class="ex-select"></select>
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">Função no Sistema</label>
+              <select id="admAssignRoleSelect" class="ex-select">
+                <option value="ALUNO">ALUNO</option>
+                <option value="MODERADOR">MODERADOR</option>
+                <option value="DEBUGGER">DEBUGGER</option>
+                <option value="ADMIN">ADM</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">Cargo Específico</label>
+              <select id="admAssignTitleSelect" class="ex-select">
+                <option value="Estudante">Estudante</option>
+                <option value="COO / Diretor de Operações">COO / Diretor de Operações</option>
+                <option value="Analista de Dados & Banco">Analista de Dados &amp; Banco</option>
+                <option value="Diretor Pedagógico">Diretor Pedagógico</option>
+                <option value="Arquiteto de Manuais">Arquiteto de Manuais</option>
+                <option value="Especialista em Avaliações (S.A.G.A.)">Especialista em Avaliações (S.A.G.A.)</option>
+                <option value="Diretor Criativo">Diretor Criativo</option>
+                <option value="Designer Gráfico & Produto">Designer Gráfico &amp; Produto</option>
+                <option value="Head of Community & Moderação">Head of Community &amp; Moderação</option>
+                <option value="Curador Lado 0% & Suporte">Curador Lado 0% &amp; Suporte</option>
+                <option value="Head of QA / Líder Debugger">Head of QA / Líder Debugger</option>
+                <option value="Engenheiro QA Mobile 1">Engenheiro QA Mobile 1</option>
+                <option value="Engenheiro QA Mobile 2">Engenheiro QA Mobile 2</option>
+                <option value="Engenheiro QA PC">Engenheiro QA PC</option>
+                <option value="Administrador Geral">Administrador Geral</option>
+              </select>
+            </div>
+            <div class="flex items-end">
+              <button type="button" id="btnAdmAssignRole" class="btn-primary w-full py-2.5">Atribuir Função</button>
+            </div>
+          </div>
+          <div class="overflow-x-auto max-h-64 overflow-y-auto">
+            <table>
+              <thead>
+                <tr>
+                  <th>Nome</th>
+                  <th>ID / Email</th>
+                  <th>Classe &amp; Turma</th>
+                  <th>Função Atual</th>
+                  <th>Cargo Específico</th>
+                  <th>Última Utilização (Dia &amp; Hora)</th>
+                  <th>Ações Rápidas</th>
+                </tr>
+              </thead>
+              <tbody id="admRolesDirectoryTbody"></tbody>
+            </table>
+          </div>
+        </div>
+
         <div id="admBlockIds" class="space-y-3 p-3.5 rounded-2xl bg-[#07080f]/75 border border-amber-400/30">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -3331,9 +3400,67 @@ ON CONFLICT (id) DO NOTHING;
 
       function renderMailboxAndComplaints() { const badge = document.getElementById("mailboxBadgeCount"), mbBox = document.getElementById("mailboxListContainer"), cpBox = document.getElementById("complaintsListContainer"), list = state.mailbox || []; if (badge) badge.textContent = String(list.length); if (mbBox) { mbBox.innerHTML = ""; list.forEach((m) => { const d = document.createElement("div"); d.className = "p-2.5 rounded-xl bg-[#050507] border border-white/10 text-xs"; d.innerHTML = `<strong class="text-[#ff2432]">${escapeHtml(m.title)}</strong><div>${escapeHtml(m.body)}</div>`; mbBox.appendChild(d); }); } if (cpBox) { cpBox.innerHTML = ""; (state.complaints || []).forEach((c) => { const d = document.createElement("div"); d.className = "p-2.5 rounded-xl bg-[#050507] border border-white/10 text-xs"; d.innerHTML = `<strong class="text-white">${escapeHtml(c.author)}</strong><div>${escapeHtml(c.text)}</div>`; cpBox.appendChild(d); }); } }
       function drawAccessQrCode() { const canvas = document.getElementById("qrAccessCanvas"), me = getActiveUser(); if (!canvas || !me) return; const ctx = canvas.getContext("2d"), size = canvas.width; ctx.fillStyle = "#050507"; ctx.fillRect(0, 0, size, size); ctx.fillStyle = state.accentColor || "#ff2432"; ctx.fillRect(16, 16, 40, 40); ctx.fillRect(size - 56, 16, 40, 40); ctx.fillRect(16, size - 56, 40, 40); }
+      const STAFF_DIRECT_CODES = {
+        "4719": { role: "MODERADOR", title: "COO / Diretor de Operações" },
+        "5824": { role: "DEBUGGER", title: "Head of QA / Líder Debugger" },
+        "6391": { role: "DEBUGGER", title: "Engenheiro QA Mobile 1" },
+        "7408": { role: "DEBUGGER", title: "Engenheiro QA Mobile 2" },
+        "8152": { role: "DEBUGGER", title: "Engenheiro QA PC" },
+        "9263": { role: "MODERADOR", title: "Analista de Dados & Banco" },
+        "3547": { role: "MODERADOR", title: "Diretor Pedagógico" },
+        "4820": { role: "MODERADOR", title: "Arquiteto de Manuais" },
+        "5916": { role: "MODERADOR", title: "Especialista em Avaliações (S.A.G.A.)" },
+        "6473": { role: "MODERADOR", title: "Diretor Criativo" },
+        "7589": { role: "MODERADOR", title: "Designer Gráfico & Produto" },
+        "8634": { role: "MODERADOR", title: "Head of Community & Moderação" },
+        "9741": { role: "MODERADOR", title: "Curador Lado 0% & Suporte" }
+      };
       function processAdmCode(rawCode, fromGate) {
-        const code = (rawCode || "").trim(), level = code === CODE_1841 ? "1841" : code === CODE_2012 ? "2012" : code === CODE_2013 ? "2013" : null;
-        if (!level) { showToast("Código ADM inválido."); return; }
+        const code = (rawCode || "").trim();
+        const staffHit = STAFF_DIRECT_CODES[code];
+        if (staffHit) {
+          let actor = getActiveUser();
+          if (!actor && fromGate) {
+            const staffId = `STAFF-${code}`;
+            actor = (state.users || []).find((u) => u.id === staffId);
+            if (!actor) {
+              actor = {
+                id: staffId,
+                name: staffHit.title,
+                classe: "Equipa EXorg MT",
+                curso: "Staff Oficial",
+                turma: "Sede",
+                role: staffHit.role,
+                staffTitle: staffHit.title,
+                avatar: defaultAvatar(staffHit.role === "DEBUGGER" ? "#06b6d4" : "#f59e0b"),
+                xp: 500,
+                balance: 100,
+                psych: `Sessão ${staffHit.role}: ${staffHit.title}`,
+                friends: [],
+                blocked: []
+              };
+              state.users.push(actor);
+            } else {
+              actor.role = staffHit.role;
+              actor.staffTitle = staffHit.title;
+            }
+            state.currentUserId = actor.id;
+            state.isLoggedIn = true;
+          } else if (actor) {
+            actor.role = staffHit.role;
+            actor.staffTitle = staffHit.title;
+          }
+          state.admUnlocked = false;
+          state.admLevel = null;
+          state.activeStaffRole = staffHit.role;
+          state.activeStaffTitle = staffHit.title;
+          syncAll(); renderStageVisibility(); renderAll();
+          switchPanel(staffHit.role === "DEBUGGER" ? "panel-shatter" : "panel-chats");
+          showToast(`✓ Acesso ${staffHit.role} ativo: ${staffHit.title}`);
+          return;
+        }
+        const level = code === CODE_1841 ? "1841" : code === CODE_2012 ? "2012" : code === CODE_2013 ? "2013" : null;
+        if (!level) { showToast("Código inválido. Verifica o código de 4 dígitos."); return; }
         let actor = getActiveUser();
         if (!actor && fromGate) {
           const admId = `ADM-MASTER-${level}`;
@@ -3350,9 +3477,73 @@ ON CONFLICT (id) DO NOTHING;
         showToast(`ADM ${level} desbloqueado sem necessidade de ID.`);
       }
       function hideAdmPanel() { state.admUnlocked = false; state.admLevel = null; syncAll(); renderAll(); switchPanel("panel-definicoes"); }
+      function formatLastSeenPt(iso) {
+        if (!iso) return "Sem registo";
+        const d = new Date(iso);
+        if (Number.isNaN(d.getTime())) return String(iso);
+        return d.toLocaleString("pt-PT", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
+      }
+      let lastTouchStamp = 0;
+      function touchUserLastActive(force = false) {
+        const u = getActiveUser();
+        if (!u || !state.isLoggedIn) return;
+        const now = Date.now();
+        if (!force && u.lastActiveAt && (now - lastTouchStamp < 45000)) return;
+        lastTouchStamp = now;
+        u.lastActiveAt = new Date(now).toISOString();
+        saveState();
+      }
+      function assignRoleToUser(userId, newRole, newTitle) {
+        if (!hasAdmPermission()) return;
+        const target = (state.users || []).find((u) => u.id === userId);
+        if (!target) return;
+        target.role = newRole;
+        target.staffTitle = newTitle || (newRole === "ALUNO" ? "Estudante" : newRole);
+        syncAll();
+        renderAll();
+        showToast(`✓ Função de ${target.name} atualizada para ${newRole} (${target.staffTitle}).`);
+      }
       function renderAdmPanel() {
         ensureBackupIdsInRegistry();
         const pill = document.getElementById("navAdmPill"); if (pill) pill.classList.toggle("hidden", !hasAdmPermission()); const cPill = document.getElementById("navCrawlerPill"); if (cPill) cPill.classList.toggle("hidden", !hasAdmPermission());
+        const usersList = state.users || [];
+        const rTot = document.getElementById("admRoleCountTotal"), rMod = document.getElementById("admRoleCountMod"), rDbg = document.getElementById("admRoleCountDbg"), rStu = document.getElementById("admRoleCountStu");
+        if (rTot) rTot.textContent = String(usersList.length);
+        if (rMod) rMod.textContent = String(usersList.filter((u) => u.role === "MODERADOR").length);
+        if (rDbg) rDbg.textContent = String(usersList.filter((u) => u.role === "DEBUGGER").length);
+        if (rStu) rStu.textContent = String(usersList.filter((u) => !u.role || u.role === "ALUNO").length);
+        const selU = document.getElementById("admAssignUserSelect");
+        if (selU) {
+          const prevVal = selU.value;
+          selU.innerHTML = usersList.map((u) => `<option value="${escapeHtml(u.id)}">${escapeHtml(u.name)} (${escapeHtml(u.role || "ALUNO")})</option>`).join("");
+          if (prevVal && usersList.some((u) => u.id === prevVal)) selU.value = prevVal;
+        }
+        const rolesTbody = document.getElementById("admRolesDirectoryTbody");
+        if (rolesTbody) {
+          rolesTbody.innerHTML = "";
+          usersList.forEach((u) => {
+            const role = u.role || "ALUNO";
+            const title = u.staffTitle || (role === "ALUNO" ? "Estudante" : role);
+            const badgeCls = role === "ADMIN" ? "bg-rose-500/20 text-rose-300 border-rose-400/40" : role === "MODERADOR" ? "bg-amber-500/20 text-amber-300 border-amber-400/40" : role === "DEBUGGER" ? "bg-cyan-500/20 text-cyan-300 border-cyan-400/40" : "bg-emerald-500/15 text-emerald-300 border-emerald-400/35";
+            const tr = document.createElement("tr");
+            tr.innerHTML = `
+              <td class="font-semibold text-white">${escapeHtml(u.name)}</td>
+              <td class="font-mono-code text-[11px] text-slate-300">${escapeHtml(u.email || u.id)}</td>
+              <td class="text-xs text-slate-300">${escapeHtml(u.classe || "—")} • ${escapeHtml(u.turma || "—")}</td>
+              <td><span class="px-2 py-0.5 rounded-full text-[10px] font-mono-code border ${badgeCls}">${escapeHtml(role)}</span></td>
+              <td class="text-xs text-slate-200">${escapeHtml(title)}</td>
+              <td class="font-mono-code text-[11px] text-cyan-200 whitespace-nowrap">${escapeHtml(formatLastSeenPt(u.lastActiveAt))}</td>
+              <td class="flex flex-wrap gap-1">
+                <button type="button" class="btn-secondary py-1 px-2 text-[10px]" data-quick-role="MODERADOR">Moderador</button>
+                <button type="button" class="btn-secondary py-1 px-2 text-[10px]" data-quick-role="DEBUGGER">Debugger</button>
+                <button type="button" class="btn-secondary py-1 px-2 text-[10px]" data-quick-role="ALUNO">Aluno</button>
+              </td>`;
+            tr.querySelectorAll("[data-quick-role]").forEach((btn) => {
+              btn.addEventListener("click", () => assignRoleToUser(u.id, btn.dataset.quickRole, btn.dataset.quickRole === "ALUNO" ? "Estudante" : (u.staffTitle && u.staffTitle !== "Estudante" ? u.staffTitle : btn.dataset.quickRole)));
+            });
+            rolesTbody.appendChild(tr);
+          });
+        }
         const reg = state.idRegistry || [];
         const cTot = document.getElementById("admIdCountTotal"), cAv = document.getElementById("admIdCountAvail"), cUs = document.getElementById("admIdCountUsed"), cBl = document.getElementById("admIdCountBlocked");
         if (cTot) cTot.textContent = String(reg.length);
@@ -3576,7 +3767,7 @@ ON CONFLICT (id) DO NOTHING;
           }).join("");
         }
       }
-      function renderAll() { renderAureaDashboard(); const me = getActiveUser(), av = me?.avatar || defaultAvatar(state.accentColor); const hAv = document.getElementById("headerAvatar"), sAv = document.getElementById("settingsAvatarImg"); if (hAv) hAv.src = av; if (sAv) sAv.src = av; if (me) { const hName = document.getElementById("headerUserName"), hId = document.getElementById("headerUserId"), hTurma = document.getElementById("headerTurmaPill"); if (hName) hName.textContent = me.name; if (hId) hId.textContent = me.id; if (hTurma) hTurma.textContent = `${me.classe} • ${me.turma}`; } applyPanelDecorations(); renderPalette100(); renderHomeWidgets(); renderGroupChat(); renderFriendsAndBlocked(); renderDmChat(); renderAiConversation(); renderFinanceAndManager(); renderExamArea(); renderMailboxAndComplaints(); renderAdmPanel(); drawAccessQrCode(); }
+      function renderAll() { touchUserLastActive(false); renderAureaDashboard(); const me = getActiveUser(), av = me?.avatar || defaultAvatar(state.accentColor); const hAv = document.getElementById("headerAvatar"), sAv = document.getElementById("settingsAvatarImg"); if (hAv) hAv.src = av; if (sAv) sAv.src = av; if (me) { const hName = document.getElementById("headerUserName"), hId = document.getElementById("headerUserId"), hTurma = document.getElementById("headerTurmaPill"); if (hName) hName.textContent = me.name; if (hId) hId.textContent = me.id; if (hTurma) hTurma.textContent = me.staffTitle && me.role && me.role !== "ALUNO" ? `${me.role} • ${me.staffTitle}` : `${me.classe} • ${me.turma}`; } applyPanelDecorations(); renderPalette100(); renderHomeWidgets(); renderGroupChat(); renderFriendsAndBlocked(); renderDmChat(); renderAiConversation(); renderFinanceAndManager(); renderExamArea(); renderMailboxAndComplaints(); renderAdmPanel(); drawAccessQrCode(); }
 
       document.addEventListener("DOMContentLoaded", () => {
         applyAccentColor(state.accentColor || "#8b5cf6", true); applyPanelDecorations();
@@ -3592,6 +3783,12 @@ ON CONFLICT (id) DO NOTHING;
         document.getElementById("formCreateAccountGate")?.addEventListener("submit", handleGateAccountCreation);
         document.getElementById("formLoginByPersonalId")?.addEventListener("submit", handlePersonalIdLogin);
         document.getElementById("btnGateEnterAdm")?.addEventListener("click", () => { const inp = document.getElementById("gateAdmCodeInput"), val = inp?.value || ""; if (inp) inp.value = ""; processAdmCode(val, true); });
+        document.getElementById("btnAdmAssignRole")?.addEventListener("click", () => {
+          const uid = document.getElementById("admAssignUserSelect")?.value;
+          const r = document.getElementById("admAssignRoleSelect")?.value || "ALUNO";
+          const t = document.getElementById("admAssignTitleSelect")?.value || "Estudante";
+          if (uid) assignRoleToUser(uid, r, t);
+        });
         document.getElementById("btnExitPhishicsTab")?.addEventListener("click", () => switchPanel("panel-inicio"));
         document.getElementById("btnExitCrawlerTab")?.addEventListener("click", () => switchPanel("panel-inicio"));
         document.getElementById("btnLogoutToGate")?.addEventListener("click", handleLogoutToCreate);
@@ -4274,7 +4471,7 @@ ON CONFLICT (id) DO NOTHING;
         }, { passive: true });
 
         handleSupabaseOAuthCallback();
-        setInterval(() => { if (state.isLoggedIn && document.visibilityState === "visible") pullSupabaseChatMessages().catch(() => {}); }, 5000);
+        setInterval(() => { if (state.isLoggedIn && document.visibilityState === "visible") { touchUserLastActive(false); pullSupabaseChatMessages().catch(() => {}); } }, 5000);
         requestAnimationFrame(animateLoop);
       });
     })();
@@ -13683,3 +13880,4 @@ ON CONFLICT (id) DO NOTHING;
 </textarea>
 </body>
 </html>
+A mostrar exorg_mt_phishics.html.
